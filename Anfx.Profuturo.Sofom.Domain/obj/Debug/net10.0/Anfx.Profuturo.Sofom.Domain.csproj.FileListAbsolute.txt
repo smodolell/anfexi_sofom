@@ -1,0 +1,11 @@
+F:\Yggdrasil_2026\Anfexi\Anfexi_Sofom\Anfx.Profuturo.Sofom.Domain\obj\Debug\net10.0\Anfx.Profuturo.Sofom.Domain.GeneratedMSBuildEditorConfig.editorconfig
+F:\Yggdrasil_2026\Anfexi\Anfexi_Sofom\Anfx.Profuturo.Sofom.Domain\obj\Debug\net10.0\Anfx.Profuturo.Sofom.Domain.AssemblyInfoInputs.cache
+F:\Yggdrasil_2026\Anfexi\Anfexi_Sofom\Anfx.Profuturo.Sofom.Domain\obj\Debug\net10.0\Anfx.Profuturo.Sofom.Domain.AssemblyInfo.cs
+F:\Yggdrasil_2026\Anfexi\Anfexi_Sofom\Anfx.Profuturo.Sofom.Domain\obj\Debug\net10.0\Anfx.Profuturo.Sofom.Domain.csproj.CoreCompileInputs.cache
+F:\Yggdrasil_2026\Anfexi\Anfexi_Sofom\Anfx.Profuturo.Sofom.Domain\bin\Debug\net10.0\Anfx.Profuturo.Sofom.Domain.deps.json
+F:\Yggdrasil_2026\Anfexi\Anfexi_Sofom\Anfx.Profuturo.Sofom.Domain\bin\Debug\net10.0\Anfx.Profuturo.Sofom.Domain.dll
+F:\Yggdrasil_2026\Anfexi\Anfexi_Sofom\Anfx.Profuturo.Sofom.Domain\bin\Debug\net10.0\Anfx.Profuturo.Sofom.Domain.pdb
+F:\Yggdrasil_2026\Anfexi\Anfexi_Sofom\Anfx.Profuturo.Sofom.Domain\obj\Debug\net10.0\Anfx.Profuturo.Sofom.Domain.dll
+F:\Yggdrasil_2026\Anfexi\Anfexi_Sofom\Anfx.Profuturo.Sofom.Domain\obj\Debug\net10.0\refint\Anfx.Profuturo.Sofom.Domain.dll
+F:\Yggdrasil_2026\Anfexi\Anfexi_Sofom\Anfx.Profuturo.Sofom.Domain\obj\Debug\net10.0\Anfx.Profuturo.Sofom.Domain.pdb
+F:\Yggdrasil_2026\Anfexi\Anfexi_Sofom\Anfx.Profuturo.Sofom.Domain\obj\Debug\net10.0\ref\Anfx.Profuturo.Sofom.Domain.dll

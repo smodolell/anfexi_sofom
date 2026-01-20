@@ -1,0 +1,43 @@
+{
+  "openapi": "3.0.4",
+  "info": {
+    "title": "Mi API",
+    "description": "Descripci�n de mi API",
+    "contact": {
+      "name": "Tu Nombre",
+      "email": "tu@email.com"
+    },
+    "version": "v1"
+  },
+  "paths": {
+    "/api/Plazos/{id}": {
+      "get": {
+        "tags": [
+          "Plazos"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    }
+  },
+  "components": { },
+  "tags": [
+    {
+      "name": "Plazos"
+    }
+  ]
+}

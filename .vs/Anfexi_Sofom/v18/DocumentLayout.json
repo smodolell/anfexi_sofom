@@ -1,0 +1,338 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "F:\\Yggdrasil_2026\\Anfexi\\Anfexi_Sofom\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{093C19BF-5495-86AA-206A-BDA6C235CE3E}|Anfx.Profuturo.Sofom.Infrastructure\\Anfx.Profuturo.Sofom.Infrastructure.csproj|f:\\yggdrasil_2026\\anfexi\\anfexi_sofom\\anfx.profuturo.sofom.infrastructure\\repositories\\unitofwork.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{093C19BF-5495-86AA-206A-BDA6C235CE3E}|Anfx.Profuturo.Sofom.Infrastructure\\Anfx.Profuturo.Sofom.Infrastructure.csproj|solutionrelative:anfx.profuturo.sofom.infrastructure\\repositories\\unitofwork.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{68D81AE5-7E90-7BDA-F509-7B984447D708}|Anfx.Profuturo.Sofom.Application\\Anfx.Profuturo.Sofom.Application.csproj|f:\\yggdrasil_2026\\anfexi\\anfexi_sofom\\anfx.profuturo.sofom.application\\interfaces\\class1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{68D81AE5-7E90-7BDA-F509-7B984447D708}|Anfx.Profuturo.Sofom.Application\\Anfx.Profuturo.Sofom.Application.csproj|solutionrelative:anfx.profuturo.sofom.application\\interfaces\\class1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{68D81AE5-7E90-7BDA-F509-7B984447D708}|Anfx.Profuturo.Sofom.Application\\Anfx.Profuturo.Sofom.Application.csproj|f:\\yggdrasil_2026\\anfexi\\anfexi_sofom\\anfx.profuturo.sofom.application\\features\\catalogos\\catalogosmappingprofile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{68D81AE5-7E90-7BDA-F509-7B984447D708}|Anfx.Profuturo.Sofom.Application\\Anfx.Profuturo.Sofom.Application.csproj|solutionrelative:anfx.profuturo.sofom.application\\features\\catalogos\\catalogosmappingprofile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{68D81AE5-7E90-7BDA-F509-7B984447D708}|Anfx.Profuturo.Sofom.Application\\Anfx.Profuturo.Sofom.Application.csproj|f:\\yggdrasil_2026\\anfexi\\anfexi_sofom\\anfx.profuturo.sofom.application\\interfaces\\igenericrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{68D81AE5-7E90-7BDA-F509-7B984447D708}|Anfx.Profuturo.Sofom.Application\\Anfx.Profuturo.Sofom.Application.csproj|solutionrelative:anfx.profuturo.sofom.application\\interfaces\\igenericrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{68D81AE5-7E90-7BDA-F509-7B984447D708}|Anfx.Profuturo.Sofom.Application\\Anfx.Profuturo.Sofom.Application.csproj|f:\\yggdrasil_2026\\anfexi\\anfexi_sofom\\anfx.profuturo.sofom.application\\interfaces\\iunitofwork.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{68D81AE5-7E90-7BDA-F509-7B984447D708}|Anfx.Profuturo.Sofom.Application\\Anfx.Profuturo.Sofom.Application.csproj|solutionrelative:anfx.profuturo.sofom.application\\interfaces\\iunitofwork.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2F0A1FE8-DEBE-FC0B-8099-15F04793DE0B}|Anfx.Profuturo.Sofom.Domain\\Anfx.Profuturo.Sofom.Domain.csproj|f:\\yggdrasil_2026\\anfexi\\anfexi_sofom\\anfx.profuturo.sofom.domain\\repositories\\iplazorepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2F0A1FE8-DEBE-FC0B-8099-15F04793DE0B}|Anfx.Profuturo.Sofom.Domain\\Anfx.Profuturo.Sofom.Domain.csproj|solutionrelative:anfx.profuturo.sofom.domain\\repositories\\iplazorepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{68D81AE5-7E90-7BDA-F509-7B984447D708}|Anfx.Profuturo.Sofom.Application\\Anfx.Profuturo.Sofom.Application.csproj|f:\\yggdrasil_2026\\anfexi\\anfexi_sofom\\anfx.profuturo.sofom.application\\features\\catalogos\\queries\\getplazobyquery.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{68D81AE5-7E90-7BDA-F509-7B984447D708}|Anfx.Profuturo.Sofom.Application\\Anfx.Profuturo.Sofom.Application.csproj|solutionrelative:anfx.profuturo.sofom.application\\features\\catalogos\\queries\\getplazobyquery.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{093C19BF-5495-86AA-206A-BDA6C235CE3E}|Anfx.Profuturo.Sofom.Infrastructure\\Anfx.Profuturo.Sofom.Infrastructure.csproj|f:\\yggdrasil_2026\\anfexi\\anfexi_sofom\\anfx.profuturo.sofom.infrastructure\\persitence\\configurations\\cot_plazoconfiguration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{093C19BF-5495-86AA-206A-BDA6C235CE3E}|Anfx.Profuturo.Sofom.Infrastructure\\Anfx.Profuturo.Sofom.Infrastructure.csproj|solutionrelative:anfx.profuturo.sofom.infrastructure\\persitence\\configurations\\cot_plazoconfiguration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{68D81AE5-7E90-7BDA-F509-7B984447D708}|Anfx.Profuturo.Sofom.Application\\Anfx.Profuturo.Sofom.Application.csproj|f:\\yggdrasil_2026\\anfexi\\anfexi_sofom\\anfx.profuturo.sofom.application\\features\\catalogos\\commands\\createplazocommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{68D81AE5-7E90-7BDA-F509-7B984447D708}|Anfx.Profuturo.Sofom.Application\\Anfx.Profuturo.Sofom.Application.csproj|solutionrelative:anfx.profuturo.sofom.application\\features\\catalogos\\commands\\createplazocommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CF5C695C-1CCB-2B92-A1FB-0D5CE1E041AC}|Anfx.Profuturo.Sofom.Api\\Anfx.Profuturo.Sofom.Api.csproj|f:\\yggdrasil_2026\\anfexi\\anfexi_sofom\\anfx.profuturo.sofom.api\\controllers\\plazoscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CF5C695C-1CCB-2B92-A1FB-0D5CE1E041AC}|Anfx.Profuturo.Sofom.Api\\Anfx.Profuturo.Sofom.Api.csproj|solutionrelative:anfx.profuturo.sofom.api\\controllers\\plazoscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{093C19BF-5495-86AA-206A-BDA6C235CE3E}|Anfx.Profuturo.Sofom.Infrastructure\\Anfx.Profuturo.Sofom.Infrastructure.csproj|f:\\yggdrasil_2026\\anfexi\\anfexi_sofom\\anfx.profuturo.sofom.infrastructure\\repositories\\genericrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{093C19BF-5495-86AA-206A-BDA6C235CE3E}|Anfx.Profuturo.Sofom.Infrastructure\\Anfx.Profuturo.Sofom.Infrastructure.csproj|solutionrelative:anfx.profuturo.sofom.infrastructure\\repositories\\genericrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{093C19BF-5495-86AA-206A-BDA6C235CE3E}|Anfx.Profuturo.Sofom.Infrastructure\\Anfx.Profuturo.Sofom.Infrastructure.csproj|f:\\yggdrasil_2026\\anfexi\\anfexi_sofom\\anfx.profuturo.sofom.infrastructure\\persitence\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{093C19BF-5495-86AA-206A-BDA6C235CE3E}|Anfx.Profuturo.Sofom.Infrastructure\\Anfx.Profuturo.Sofom.Infrastructure.csproj|solutionrelative:anfx.profuturo.sofom.infrastructure\\persitence\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CF5C695C-1CCB-2B92-A1FB-0D5CE1E041AC}|Anfx.Profuturo.Sofom.Api\\Anfx.Profuturo.Sofom.Api.csproj|f:\\yggdrasil_2026\\anfexi\\anfexi_sofom\\anfx.profuturo.sofom.api\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{CF5C695C-1CCB-2B92-A1FB-0D5CE1E041AC}|Anfx.Profuturo.Sofom.Api\\Anfx.Profuturo.Sofom.Api.csproj|solutionrelative:anfx.profuturo.sofom.api\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CF5C695C-1CCB-2B92-A1FB-0D5CE1E041AC}|Anfx.Profuturo.Sofom.Api\\Anfx.Profuturo.Sofom.Api.csproj|f:\\yggdrasil_2026\\anfexi\\anfexi_sofom\\anfx.profuturo.sofom.api\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{CF5C695C-1CCB-2B92-A1FB-0D5CE1E041AC}|Anfx.Profuturo.Sofom.Api\\Anfx.Profuturo.Sofom.Api.csproj|solutionrelative:anfx.profuturo.sofom.api\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2F0A1FE8-DEBE-FC0B-8099-15F04793DE0B}|Anfx.Profuturo.Sofom.Domain\\Anfx.Profuturo.Sofom.Domain.csproj|f:\\yggdrasil_2026\\anfexi\\anfexi_sofom\\anfx.profuturo.sofom.domain\\common\\baseentity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2F0A1FE8-DEBE-FC0B-8099-15F04793DE0B}|Anfx.Profuturo.Sofom.Domain\\Anfx.Profuturo.Sofom.Domain.csproj|solutionrelative:anfx.profuturo.sofom.domain\\common\\baseentity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{68D81AE5-7E90-7BDA-F509-7B984447D708}|Anfx.Profuturo.Sofom.Application\\Anfx.Profuturo.Sofom.Application.csproj|f:\\yggdrasil_2026\\anfexi\\anfexi_sofom\\anfx.profuturo.sofom.application\\applicationserviceregistration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{68D81AE5-7E90-7BDA-F509-7B984447D708}|Anfx.Profuturo.Sofom.Application\\Anfx.Profuturo.Sofom.Application.csproj|solutionrelative:anfx.profuturo.sofom.application\\applicationserviceregistration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 15,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:133:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{401e94d6-209b-3e00-a3cc-775a911ffd82}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:129:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:130:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:1:0:{e8b06f52-6d01-11d2-aa7d-00c04f990343}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Class1.cs",
+              "DocumentMoniker": "F:\\Yggdrasil_2026\\Anfexi\\Anfexi_Sofom\\Anfx.Profuturo.Sofom.Application\\Interfaces\\Class1.cs",
+              "RelativeDocumentMoniker": "Anfx.Profuturo.Sofom.Application\\Interfaces\\Class1.cs",
+              "ToolTip": "F:\\Yggdrasil_2026\\Anfexi\\Anfexi_Sofom\\Anfx.Profuturo.Sofom.Application\\Interfaces\\Class1.cs",
+              "RelativeToolTip": "Anfx.Profuturo.Sofom.Application\\Interfaces\\Class1.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAYwAUAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-20T20:01:29.883Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "IUnitOfWork.cs",
+              "DocumentMoniker": "F:\\Yggdrasil_2026\\Anfexi\\Anfexi_Sofom\\Anfx.Profuturo.Sofom.Application\\Interfaces\\IUnitOfWork.cs",
+              "RelativeDocumentMoniker": "Anfx.Profuturo.Sofom.Application\\Interfaces\\IUnitOfWork.cs",
+              "ToolTip": "F:\\Yggdrasil_2026\\Anfexi\\Anfexi_Sofom\\Anfx.Profuturo.Sofom.Application\\Interfaces\\IUnitOfWork.cs",
+              "RelativeToolTip": "Anfx.Profuturo.Sofom.Application\\Interfaces\\IUnitOfWork.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-20T20:01:08.452Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "IGenericRepository.cs",
+              "DocumentMoniker": "F:\\Yggdrasil_2026\\Anfexi\\Anfexi_Sofom\\Anfx.Profuturo.Sofom.Application\\Interfaces\\IGenericRepository.cs",
+              "RelativeDocumentMoniker": "Anfx.Profuturo.Sofom.Application\\Interfaces\\IGenericRepository.cs",
+              "ToolTip": "F:\\Yggdrasil_2026\\Anfexi\\Anfexi_Sofom\\Anfx.Profuturo.Sofom.Application\\Interfaces\\IGenericRepository.cs",
+              "RelativeToolTip": "Anfx.Profuturo.Sofom.Application\\Interfaces\\IGenericRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-20T20:01:07.493Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "IPlazoRepository.cs",
+              "DocumentMoniker": "F:\\Yggdrasil_2026\\Anfexi\\Anfexi_Sofom\\Anfx.Profuturo.Sofom.Domain\\Repositories\\IPlazoRepository.cs",
+              "RelativeDocumentMoniker": "Anfx.Profuturo.Sofom.Domain\\Repositories\\IPlazoRepository.cs",
+              "ToolTip": "F:\\Yggdrasil_2026\\Anfexi\\Anfexi_Sofom\\Anfx.Profuturo.Sofom.Domain\\Repositories\\IPlazoRepository.cs",
+              "RelativeToolTip": "Anfx.Profuturo.Sofom.Domain\\Repositories\\IPlazoRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAADAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-20T19:59:42.208Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "CatalogosMappingProfile.cs",
+              "DocumentMoniker": "F:\\Yggdrasil_2026\\Anfexi\\Anfexi_Sofom\\Anfx.Profuturo.Sofom.Application\\Features\\Catalogos\\CatalogosMappingProfile.cs",
+              "RelativeDocumentMoniker": "Anfx.Profuturo.Sofom.Application\\Features\\Catalogos\\CatalogosMappingProfile.cs",
+              "ToolTip": "F:\\Yggdrasil_2026\\Anfexi\\Anfexi_Sofom\\Anfx.Profuturo.Sofom.Application\\Features\\Catalogos\\CatalogosMappingProfile.cs",
+              "RelativeToolTip": "Anfx.Profuturo.Sofom.Application\\Features\\Catalogos\\CatalogosMappingProfile.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAAAcwA0AAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-20T19:37:48.183Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "COT_PlazoConfiguration.cs",
+              "DocumentMoniker": "F:\\Yggdrasil_2026\\Anfexi\\Anfexi_Sofom\\Anfx.Profuturo.Sofom.Infrastructure\\Persitence\\Configurations\\COT_PlazoConfiguration.cs",
+              "RelativeDocumentMoniker": "Anfx.Profuturo.Sofom.Infrastructure\\Persitence\\Configurations\\COT_PlazoConfiguration.cs",
+              "ToolTip": "F:\\Yggdrasil_2026\\Anfexi\\Anfexi_Sofom\\Anfx.Profuturo.Sofom.Infrastructure\\Persitence\\Configurations\\COT_PlazoConfiguration.cs",
+              "RelativeToolTip": "Anfx.Profuturo.Sofom.Infrastructure\\Persitence\\Configurations\\COT_PlazoConfiguration.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAIwBIAAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-20T19:35:43.124Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "CreatePlazoCommand.cs",
+              "DocumentMoniker": "F:\\Yggdrasil_2026\\Anfexi\\Anfexi_Sofom\\Anfx.Profuturo.Sofom.Application\\Features\\Catalogos\\Commands\\CreatePlazoCommand.cs",
+              "RelativeDocumentMoniker": "Anfx.Profuturo.Sofom.Application\\Features\\Catalogos\\Commands\\CreatePlazoCommand.cs",
+              "ToolTip": "F:\\Yggdrasil_2026\\Anfexi\\Anfexi_Sofom\\Anfx.Profuturo.Sofom.Application\\Features\\Catalogos\\Commands\\CreatePlazoCommand.cs",
+              "RelativeToolTip": "Anfx.Profuturo.Sofom.Application\\Features\\Catalogos\\Commands\\CreatePlazoCommand.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-20T19:34:24.801Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "UnitOfWork.cs",
+              "DocumentMoniker": "F:\\Yggdrasil_2026\\Anfexi\\Anfexi_Sofom\\Anfx.Profuturo.Sofom.Infrastructure\\Repositories\\UnitOfWork.cs",
+              "RelativeDocumentMoniker": "Anfx.Profuturo.Sofom.Infrastructure\\Repositories\\UnitOfWork.cs",
+              "ToolTip": "F:\\Yggdrasil_2026\\Anfexi\\Anfexi_Sofom\\Anfx.Profuturo.Sofom.Infrastructure\\Repositories\\UnitOfWork.cs",
+              "RelativeToolTip": "Anfx.Profuturo.Sofom.Infrastructure\\Repositories\\UnitOfWork.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAwwBIAAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-20T19:34:02.895Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "ApplicationDbContext.cs",
+              "DocumentMoniker": "F:\\Yggdrasil_2026\\Anfexi\\Anfexi_Sofom\\Anfx.Profuturo.Sofom.Infrastructure\\Persitence\\ApplicationDbContext.cs",
+              "RelativeDocumentMoniker": "Anfx.Profuturo.Sofom.Infrastructure\\Persitence\\ApplicationDbContext.cs",
+              "ToolTip": "F:\\Yggdrasil_2026\\Anfexi\\Anfexi_Sofom\\Anfx.Profuturo.Sofom.Infrastructure\\Persitence\\ApplicationDbContext.cs",
+              "RelativeToolTip": "Anfx.Profuturo.Sofom.Infrastructure\\Persitence\\ApplicationDbContext.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAxwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-20T19:33:55.591Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "GenericRepository.cs",
+              "DocumentMoniker": "F:\\Yggdrasil_2026\\Anfexi\\Anfexi_Sofom\\Anfx.Profuturo.Sofom.Infrastructure\\Repositories\\GenericRepository.cs",
+              "RelativeDocumentMoniker": "Anfx.Profuturo.Sofom.Infrastructure\\Repositories\\GenericRepository.cs",
+              "ToolTip": "F:\\Yggdrasil_2026\\Anfexi\\Anfexi_Sofom\\Anfx.Profuturo.Sofom.Infrastructure\\Repositories\\GenericRepository.cs",
+              "RelativeToolTip": "Anfx.Profuturo.Sofom.Infrastructure\\Repositories\\GenericRepository.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAAAwwAYAAAA7AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-20T19:33:42.918Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "GetPlazoByQuery.cs",
+              "DocumentMoniker": "F:\\Yggdrasil_2026\\Anfexi\\Anfexi_Sofom\\Anfx.Profuturo.Sofom.Application\\Features\\Catalogos\\Queries\\GetPlazoByQuery.cs",
+              "RelativeDocumentMoniker": "Anfx.Profuturo.Sofom.Application\\Features\\Catalogos\\Queries\\GetPlazoByQuery.cs",
+              "ToolTip": "F:\\Yggdrasil_2026\\Anfexi\\Anfexi_Sofom\\Anfx.Profuturo.Sofom.Application\\Features\\Catalogos\\Queries\\GetPlazoByQuery.cs",
+              "RelativeToolTip": "Anfx.Profuturo.Sofom.Application\\Features\\Catalogos\\Queries\\GetPlazoByQuery.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-20T19:33:22.517Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "F:\\Yggdrasil_2026\\Anfexi\\Anfexi_Sofom\\Anfx.Profuturo.Sofom.Api\\appsettings.json",
+              "RelativeDocumentMoniker": "Anfx.Profuturo.Sofom.Api\\appsettings.json",
+              "ToolTip": "F:\\Yggdrasil_2026\\Anfexi\\Anfexi_Sofom\\Anfx.Profuturo.Sofom.Api\\appsettings.json",
+              "RelativeToolTip": "Anfx.Profuturo.Sofom.Api\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-01-20T19:29:52.467Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "appsettings.Development.json",
+              "DocumentMoniker": "F:\\Yggdrasil_2026\\Anfexi\\Anfexi_Sofom\\Anfx.Profuturo.Sofom.Api\\appsettings.Development.json",
+              "RelativeDocumentMoniker": "Anfx.Profuturo.Sofom.Api\\appsettings.Development.json",
+              "ToolTip": "F:\\Yggdrasil_2026\\Anfexi\\Anfexi_Sofom\\Anfx.Profuturo.Sofom.Api\\appsettings.Development.json",
+              "RelativeToolTip": "Anfx.Profuturo.Sofom.Api\\appsettings.Development.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAACwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-01-20T19:27:59.358Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "BaseEntity.cs",
+              "DocumentMoniker": "F:\\Yggdrasil_2026\\Anfexi\\Anfexi_Sofom\\Anfx.Profuturo.Sofom.Domain\\Common\\BaseEntity.cs",
+              "RelativeDocumentMoniker": "Anfx.Profuturo.Sofom.Domain\\Common\\BaseEntity.cs",
+              "ToolTip": "F:\\Yggdrasil_2026\\Anfexi\\Anfexi_Sofom\\Anfx.Profuturo.Sofom.Domain\\Common\\BaseEntity.cs",
+              "RelativeToolTip": "Anfx.Profuturo.Sofom.Domain\\Common\\BaseEntity.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-20T19:26:21.985Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "PlazosController.cs",
+              "DocumentMoniker": "F:\\Yggdrasil_2026\\Anfexi\\Anfexi_Sofom\\Anfx.Profuturo.Sofom.Api\\Controllers\\PlazosController.cs",
+              "RelativeDocumentMoniker": "Anfx.Profuturo.Sofom.Api\\Controllers\\PlazosController.cs",
+              "ToolTip": "F:\\Yggdrasil_2026\\Anfexi\\Anfexi_Sofom\\Anfx.Profuturo.Sofom.Api\\Controllers\\PlazosController.cs",
+              "RelativeToolTip": "Anfx.Profuturo.Sofom.Api\\Controllers\\PlazosController.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAAAsAAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-20T19:23:28.601Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "ApplicationServiceRegistration.cs",
+              "DocumentMoniker": "F:\\Yggdrasil_2026\\Anfexi\\Anfexi_Sofom\\Anfx.Profuturo.Sofom.Application\\ApplicationServiceRegistration.cs",
+              "RelativeDocumentMoniker": "Anfx.Profuturo.Sofom.Application\\ApplicationServiceRegistration.cs",
+              "ToolTip": "F:\\Yggdrasil_2026\\Anfexi\\Anfexi_Sofom\\Anfx.Profuturo.Sofom.Application\\ApplicationServiceRegistration.cs",
+              "RelativeToolTip": "Anfx.Profuturo.Sofom.Application\\ApplicationServiceRegistration.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-20T19:01:12.413Z",
+              "EditorCaption": ""
+            }
+          ]
+        },
+        {
+          "DockedWidth": 1883,
+          "SelectedChildIndex": -1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:11:0:{2456bd12-ecf7-4988-a4a6-67d49173f565}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

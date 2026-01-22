@@ -87,3 +87,14 @@ F:\Yggdrasil_2026\Anfexi\Anfexi_Sofom\Anfx.Profuturo.Sofom.Api\bin\Debug\net10.0
 F:\Yggdrasil_2026\Anfexi\Anfexi_Sofom\Anfx.Profuturo.Sofom.Api\bin\Debug\net10.0\Swashbuckle.AspNetCore.Swagger.dll
 F:\Yggdrasil_2026\Anfexi\Anfexi_Sofom\Anfx.Profuturo.Sofom.Api\bin\Debug\net10.0\Swashbuckle.AspNetCore.SwaggerGen.dll
 F:\Yggdrasil_2026\Anfexi\Anfexi_Sofom\Anfx.Profuturo.Sofom.Api\bin\Debug\net10.0\Swashbuckle.AspNetCore.SwaggerUI.dll
+F:\Yggdrasil_2026\Anfexi\Anfexi_Sofom\Anfx.Profuturo.Sofom.Api\obj\Debug\net10.0\Anfx.Profuturo.Sofom.Api.sourcelink.json
+F:\Yggdrasil_2026\Anfexi\Anfexi_Sofom\Anfx.Profuturo.Sofom.Api\bin\Debug\net10.0\Ardalis.Result.dll
+F:\Yggdrasil_2026\Anfexi\Anfexi_Sofom\Anfx.Profuturo.Sofom.Api\bin\Debug\net10.0\BouncyCastle.Cryptography.dll
+F:\Yggdrasil_2026\Anfexi\Anfexi_Sofom\Anfx.Profuturo.Sofom.Api\bin\Debug\net10.0\iTextSharp.LGPLv2.Core.dll
+F:\Yggdrasil_2026\Anfexi\Anfexi_Sofom\Anfx.Profuturo.Sofom.Api\bin\Debug\net10.0\Newtonsoft.Json.dll
+F:\Yggdrasil_2026\Anfexi\Anfexi_Sofom\Anfx.Profuturo.Sofom.Api\bin\Debug\net10.0\SkiaSharp.dll
+F:\Yggdrasil_2026\Anfexi\Anfexi_Sofom\Anfx.Profuturo.Sofom.Api\bin\Debug\net10.0\runtimes\osx\native\libSkiaSharp.dylib
+F:\Yggdrasil_2026\Anfexi\Anfexi_Sofom\Anfx.Profuturo.Sofom.Api\bin\Debug\net10.0\runtimes\win-arm64\native\libSkiaSharp.dll
+F:\Yggdrasil_2026\Anfexi\Anfexi_Sofom\Anfx.Profuturo.Sofom.Api\bin\Debug\net10.0\runtimes\win-x64\native\libSkiaSharp.dll
+F:\Yggdrasil_2026\Anfexi\Anfexi_Sofom\Anfx.Profuturo.Sofom.Api\bin\Debug\net10.0\runtimes\win-x86\native\libSkiaSharp.dll
+F:\Yggdrasil_2026\Anfexi\Anfexi_Sofom\Anfx.Profuturo.Sofom.Api\bin\Debug\net10.0\FluentValidation.dll

@@ -17,3 +17,4 @@ F:\Yggdrasil_2026\Anfexi\Anfexi_Sofom\Anfx.Profuturo.Sofom.Infrastructure\obj\De
 F:\Yggdrasil_2026\Anfexi\Anfexi_Sofom\Anfx.Profuturo.Sofom.Infrastructure\obj\Debug\net10.0\Anfx.Profuturo.Sofom.Infrastructure.pdb
 F:\Yggdrasil_2026\Anfexi\Anfexi_Sofom\Anfx.Profuturo.Sofom.Infrastructure\obj\Debug\net10.0\Anfx.Profuturo.Sofom.Infrastructure.genruntimeconfig.cache
 F:\Yggdrasil_2026\Anfexi\Anfexi_Sofom\Anfx.Profuturo.Sofom.Infrastructure\obj\Debug\net10.0\ref\Anfx.Profuturo.Sofom.Infrastructure.dll
+F:\Yggdrasil_2026\Anfexi\Anfexi_Sofom\Anfx.Profuturo.Sofom.Infrastructure\obj\Debug\net10.0\Anfx.Profuturo.Sofom.Infrastructure.sourcelink.json

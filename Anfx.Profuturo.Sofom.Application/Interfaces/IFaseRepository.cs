@@ -1,0 +1,9 @@
+﻿using Anfx.Profuturo.Sofom.Domain.Entities;
+
+namespace Anfx.Profuturo.Sofom.Application.Interfaces;
+
+public interface IFaseRepository
+{
+    Task<List<OT_Fase>> GetAll();
+    Task<OT_Fase?> GetByIdAsync(int idFase);
+}

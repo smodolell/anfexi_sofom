@@ -1,27 +1,22 @@
-﻿using Anfx.Profuturo.Sofom.Domain.Entities;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using System;
-using System.Collections.Generic;
 
-namespace Anfx.Profuturo.Sofom.Infrastructure.Persitence.Configurations;
 
-public partial class COT_PlazoConfiguration : IEntityTypeConfiguration<COT_Plazo>
+namespace Anfx.Profuturo.Sofom.Infrastructure.Persitence.Configurations
 {
-    public void Configure(EntityTypeBuilder<COT_Plazo> entity)
+    public partial class COT_PlazoConfiguration : IEntityTypeConfiguration<COT_Plazo>
     {
+        public void Configure(EntityTypeBuilder<COT_Plazo> entity)
+        {
+            entity.HasKey(e => e.IdPlazo).HasName("PK_Plazo");
 
-        entity.ToTable("COT_Plazo");
+            entity.ToTable("COT_Plazo");
 
-        entity.HasKey(e => e.Id)
-            .HasName("PK_Plazo");
+            entity.Property(e => e.IdPlazo).ValueGeneratedNever();
 
-        entity.Property(e => e.Id)
-            .HasColumnName("IdPlazo")
-            .ValueGeneratedNever();
+            OnConfigurePartial(entity);
+        }
 
-        OnConfigurePartial(entity);
+        partial void OnConfigurePartial(EntityTypeBuilder<COT_Plazo> entity);
     }
-
-    partial void OnConfigurePartial(EntityTypeBuilder<COT_Plazo> entity);
 }

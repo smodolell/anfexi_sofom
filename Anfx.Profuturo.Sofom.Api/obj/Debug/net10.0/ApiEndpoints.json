@@ -1,5 +1,168 @@
 [
   {
+    "ContainingType": "Anfx.Profuturo.Sofom.Api.Controllers.CotizacionController",
+    "Method": "Cotizador",
+    "RelativePath": "api/cotizador",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "TipoCotizacion",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "FechaNacimiento",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "IngresosMensuales",
+        "Type": "System.Decimal",
+        "IsRequired": false
+      },
+      {
+        "Name": "PensionHijos",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "MontoPensionHijos",
+        "Type": "System.Decimal",
+        "IsRequired": false
+      },
+      {
+        "Name": "TipoPension",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "Monto",
+        "Type": "System.Decimal",
+        "IsRequired": false
+      },
+      {
+        "Name": "MontoPrestamo",
+        "Type": "System.Decimal",
+        "IsRequired": false
+      },
+      {
+        "Name": "SeguroGastosFunerarios",
+        "Type": "System.Boolean",
+        "IsRequired": false
+      },
+      {
+        "Name": "esReestructura",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "contratosReestructura",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "idPlan",
+        "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      },
+      {
+        "Name": "porcentajePensionAlimentacion",
+        "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "Anfx.Profuturo.Sofom.Application.Features.Cotizacion.DTOs.CotizacionDto",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "Anfx.Profuturo.Sofom.Api.Controllers.CotizacionController",
+    "Method": "CotizadorTest",
+    "RelativePath": "api/cotizador-test",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "Anfx.Profuturo.Sofom.Application.Features.Cotizacion.DTOs.CotizacionDto",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "Anfx.Profuturo.Sofom.Api.Controllers.DocumentoController",
+    "Method": "ConsultarEstatusTramite",
+    "RelativePath": "api/Documento/api/consultar-estatus-tramite",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "Folio",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "Anfx.Profuturo.Sofom.Application.Common.DTOs.ApiResponseDto\u00601[[Anfx.Profuturo.Sofom.Application.Features.Documentos.DTOs.DocumentDto, Anfx.Profuturo.Sofom.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "Anfx.Profuturo.Sofom.Api.Controllers.DocumentoController",
+    "Method": "DevolverDocumentos",
+    "RelativePath": "api/Documento/api/Documentos",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "Folio",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "IdTipoDocumento",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "Anfx.Profuturo.Sofom.Application.Features.Documentos.DTOs.DocumentoModel",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
     "ContainingType": "Anfx.Profuturo.Sofom.Api.Controllers.PlazosController",
     "Method": "GetById",
     "RelativePath": "api/Plazos/{id}",

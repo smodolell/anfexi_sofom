@@ -1,4 +1,4 @@
-﻿using Anfx.Profuturo.Application.Features.Catalogos.DTOs;
+﻿using Anfx.Profuturo.Sofom.Application.Features.Cotizacion.DTOs;
 using Anfx.Profuturo.Sofom.Application.Interfaces;
 using Anfx.Profuturo.Sofom.Domain.Entities;
 using AutoMapper;
@@ -19,10 +19,10 @@ public class GetPlazoByIdQueryHandler(IUnitOfWork unitOfWork,IMapper mapper) : I
 
     public async Task<PlazoDto?> Handle(GetPlazoByIdQuery request, CancellationToken cancellationToken)
     {
-        var plazo = await unitOfWork.Repository<COT_Plazo>()
-            .GetByIdAsync(request.id);
-
-        return plazo is null ? null : mapper.Map<PlazoDto>(plazo);
+        //var plazo = await unitOfWork.Repository<COT_Plazo>()
+        //    .GetByIdAsync(request.id);
+        return Task.FromResult<PlazoDto?>(null).Result;
+        //return plazo is null ? null : mapper.Map<PlazoDto>(plazo);
     }
 
 }

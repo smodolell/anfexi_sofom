@@ -10,6 +10,251 @@
     "version": "v1"
   },
   "paths": {
+    "/api/cotizador": {
+      "get": {
+        "tags": [
+          "Cotizacion"
+        ],
+        "parameters": [
+          {
+            "name": "TipoCotizacion",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "FechaNacimiento",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "IngresosMensuales",
+            "in": "query",
+            "schema": {
+              "type": "number",
+              "format": "double"
+            }
+          },
+          {
+            "name": "PensionHijos",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "MontoPensionHijos",
+            "in": "query",
+            "schema": {
+              "type": "number",
+              "format": "double"
+            }
+          },
+          {
+            "name": "TipoPension",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "Monto",
+            "in": "query",
+            "schema": {
+              "type": "number",
+              "format": "double"
+            }
+          },
+          {
+            "name": "MontoPrestamo",
+            "in": "query",
+            "schema": {
+              "type": "number",
+              "format": "double"
+            }
+          },
+          {
+            "name": "SeguroGastosFunerarios",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "esReestructura",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "contratosReestructura",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "idPlan",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "porcentajePensionAlimentacion",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/CotizacionDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CotizacionDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CotizacionDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/cotizador-test": {
+      "get": {
+        "tags": [
+          "Cotizacion"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/CotizacionDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CotizacionDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CotizacionDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Documento/api/Documentos": {
+      "get": {
+        "tags": [
+          "Documento"
+        ],
+        "parameters": [
+          {
+            "name": "Folio",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "IdTipoDocumento",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/DocumentoModel"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DocumentoModel"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DocumentoModel"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Documento/api/consultar-estatus-tramite": {
+      "get": {
+        "tags": [
+          "Documento"
+        ],
+        "parameters": [
+          {
+            "name": "Folio",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/DocumentDtoApiResponseDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DocumentDtoApiResponseDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DocumentDtoApiResponseDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/Plazos/{id}": {
       "get": {
         "tags": [
@@ -34,8 +279,378 @@
       }
     }
   },
-  "components": { },
+  "components": {
+    "schemas": {
+      "ApiError": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "message": {
+            "type": "string",
+            "nullable": true
+          },
+          "details": {
+            "type": "string",
+            "nullable": true
+          },
+          "field": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CotizacionDto": {
+        "type": "object",
+        "properties": {
+          "idCotizacion": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "tipoCotizacion": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "fechaNacimiento": {
+            "type": "string",
+            "nullable": true
+          },
+          "ingresosMensuales": {
+            "type": "number",
+            "format": "double"
+          },
+          "pensionHijos": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "montoPensionHijos": {
+            "type": "number",
+            "format": "double"
+          },
+          "tipoPension": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "capacidadPagoInforme": {
+            "type": "number",
+            "format": "double"
+          },
+          "montoPrestamo": {
+            "type": "number",
+            "format": "double"
+          },
+          "validaciones": {
+            "type": "string",
+            "nullable": true
+          },
+          "seguroGastosFunerarios": {
+            "type": "boolean"
+          },
+          "esReestructura": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "contratosReestructura": {
+            "type": "string",
+            "nullable": true
+          },
+          "idPlan": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "porcentajePensionAlimentacion": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "montoMinimo": {
+            "type": "number",
+            "format": "double"
+          },
+          "montoMaximo": {
+            "type": "number",
+            "format": "double"
+          },
+          "opciones": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OpcionCotizadorDto"
+            },
+            "nullable": true
+          },
+          "errores": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ErrorModel"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "DocumentDto": {
+        "type": "object",
+        "properties": {
+          "estadoSolicitud": {
+            "type": "string",
+            "nullable": true
+          },
+          "estadoFase": {
+            "type": "string",
+            "nullable": true
+          },
+          "fechaOperacion": {
+            "type": "string",
+            "nullable": true
+          },
+          "comentario": {
+            "type": "string",
+            "nullable": true
+          },
+          "historiaFases": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FaseItem"
+            },
+            "nullable": true
+          },
+          "error": {
+            "type": "boolean"
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "errores": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ErrorModel"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "DocumentDtoApiResponseDto": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "message": {
+            "type": "string",
+            "nullable": true
+          },
+          "data": {
+            "$ref": "#/components/schemas/DocumentDto"
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ApiError"
+            },
+            "nullable": true
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "statusCode": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "DocumentoModel": {
+        "type": "object",
+        "properties": {
+          "folio": {
+            "type": "string",
+            "nullable": true
+          },
+          "idTipoDocumento": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "nombre": {
+            "type": "string",
+            "nullable": true
+          },
+          "documento": {
+            "type": "string",
+            "format": "byte",
+            "nullable": true
+          },
+          "errores": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ErrorModel"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "ErrorModel": {
+        "type": "object",
+        "properties": {
+          "codigo": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "mensaje": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "FaseItem": {
+        "type": "object",
+        "properties": {
+          "fase": {
+            "type": "string",
+            "nullable": true
+          },
+          "estadoFase": {
+            "type": "string",
+            "nullable": true
+          },
+          "fechaOperacion": {
+            "type": "string",
+            "nullable": true
+          },
+          "comentario": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "OpcionCotizadorDto": {
+        "type": "object",
+        "properties": {
+          "folioConfirmacion": {
+            "type": "string",
+            "nullable": true
+          },
+          "esReestructura": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "contratosReestructura": {
+            "type": "string",
+            "nullable": true
+          },
+          "plazo": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "montoPrestamo": {
+            "type": "number",
+            "format": "double"
+          },
+          "seguro": {
+            "type": "number",
+            "format": "double"
+          },
+          "porcentajeSeguro": {
+            "type": "number",
+            "format": "double"
+          },
+          "descuentoMensual": {
+            "type": "number",
+            "format": "double"
+          },
+          "prestamoMenosSeguro": {
+            "type": "number",
+            "format": "double"
+          },
+          "tasa": {
+            "type": "number",
+            "format": "double"
+          },
+          "montoAproximadoDeposito": {
+            "type": "number",
+            "format": "double"
+          },
+          "idPlan": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "cat": {
+            "type": "number",
+            "format": "double"
+          },
+          "tablaAmortiza": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TablaAmortizaItemDto"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "TablaAmortizaItemDto": {
+        "type": "object",
+        "properties": {
+          "noPago": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "fecVencimiento": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "saldoInicial": {
+            "type": "number",
+            "format": "double"
+          },
+          "saldoFinal": {
+            "type": "number",
+            "format": "double"
+          },
+          "capital": {
+            "type": "number",
+            "format": "double"
+          },
+          "interes": {
+            "type": "number",
+            "format": "double"
+          },
+          "iva": {
+            "type": "number",
+            "format": "double"
+          },
+          "total": {
+            "type": "number",
+            "format": "double"
+          },
+          "fecInicial": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "fecFinal": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
   "tags": [
+    {
+      "name": "Cotizacion"
+    },
+    {
+      "name": "Documento"
+    },
     {
       "name": "Plazos"
     }

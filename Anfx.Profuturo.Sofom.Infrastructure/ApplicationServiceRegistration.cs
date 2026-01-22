@@ -1,10 +1,14 @@
-﻿using Anfx.Profuturo.Sofom.Application.Interfaces;
+﻿using Anfx.Profuturo.Sofom.Application.Common.Services;
+using Anfx.Profuturo.Sofom.Application.Features.Documentos.Services;
+using Anfx.Profuturo.Sofom.Application.Interfaces;
 using Anfx.Profuturo.Sofom.Infrastructure.Persitence;
 using Anfx.Profuturo.Sofom.Infrastructure.Repositories;
+using Anfx.Profuturo.Sofom.Infrastructure.Services;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
+using System;
 
 namespace Anfx.Profuturo.Sofom.Infrastructure;
 
@@ -39,13 +43,27 @@ public static class PersitenceServiceRegistration
                 options.LogTo(Console.WriteLine, LogLevel.Information);
             }
         });
+        services.AddDbContextFactory<ApplicationDbContext>(options =>
+        {
+            options.UseSqlServer(connectionString);
+        }, ServiceLifetime.Transient);
+
 
         // Register Generic Repository pattern
         services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
 
         // Register Unit of Work
         services.AddScoped<IUnitOfWork, UnitOfWork>();
+        // Register repositories 
+        services.AddScoped<ICatalogoRepository, CatalogoRepository>();
+        services.AddScoped<IPlanRepository, PlanRepository>();
 
+
+        services.AddScoped<IConsecutivoService, ConsecutivoService>();
+        services.AddScoped<IBitacoraService, BitacoraService>();
+        services.AddScoped<IServicioBase, ServicioBase>();
+        services.AddScoped<IFaseService, FaseService>();
+        services.AddScoped<IDocumentoService, DocumentoService>();
         return services;
     }
 }

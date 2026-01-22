@@ -1,40 +1,23 @@
-﻿using Anfx.Profuturo.Sofom.Domain.Common;
+﻿
 
 namespace Anfx.Profuturo.Sofom.Domain.Entities;
 
-public partial class COT_Plazo : BaseEntity
+public partial class COT_Plazo
 {
-    //public int IdPlazo { get; set; }
+
+    public int IdPlazo { get; set; }
 
     public int Plazo { get; set; }
 
-    //public virtual ICollection<CA_CampaniaPlazo> CA_CampaniaPlazos { get; set; } = new List<CA_CampaniaPlazo>();
+    public ICollection<COT_PlanComision> COT_PlanComision { get; set; } = new List<COT_PlanComision>();
 
-    //public virtual ICollection<COT_ComisionPlazo> COT_ComisionPlazos { get; set; } = new List<COT_ComisionPlazo>();
+    public ICollection<COT_PlanPlazo> COT_PlanPlazo { get; set; } = new List<COT_PlanPlazo>();
 
-    //public virtual ICollection<COT_CotizadorOld> COT_CotizadorOlds { get; set; } = new List<COT_CotizadorOld>();
+    public ICollection<COT_PlanTasa> COT_PlanTasa { get; set; } = new List<COT_PlanTasa>();
 
-    //public virtual ICollection<COT_MantenimientoPlazo> COT_MantenimientoPlazos { get; set; } = new List<COT_MantenimientoPlazo>();
+    public ICollection<COT_Tasa> COT_Tasa { get; set; } = new List<COT_Tasa>();
 
-    //public virtual ICollection<COT_Mantenimiento> COT_Mantenimientos { get; set; } = new List<COT_Mantenimiento>();
+    public ICollection<RC_Reestructuracion> RC_Reestructuracion { get; set; } = new List<RC_Reestructuracion>();
 
-    //public virtual ICollection<COT_PlanComision> COT_PlanComisions { get; set; } = new List<COT_PlanComision>();
-
-    //public virtual ICollection<COT_PlanMantenimiento> COT_PlanMantenimientos { get; set; } = new List<COT_PlanMantenimiento>();
-
-    //public virtual ICollection<COT_PlanPlazo> COT_PlanPlazos { get; set; } = new List<COT_PlanPlazo>();
-
-    //public virtual ICollection<COT_PlanTasa> COT_PlanTasas { get; set; } = new List<COT_PlanTasa>();
-
-    //public virtual ICollection<COT_PlanValorResidual> COT_PlanValorResiduals { get; set; } = new List<COT_PlanValorResidual>();
-
-    //public virtual ICollection<COT_TasaPlazo> COT_TasaPlazos { get; set; } = new List<COT_TasaPlazo>();
-
-    //public virtual ICollection<COT_Tasa> COT_Tasas { get; set; } = new List<COT_Tasa>();
-
-    //public virtual ICollection<COT_ValorResidualPlazo> COT_ValorResidualPlazos { get; set; } = new List<COT_ValorResidualPlazo>();
-
-    //public virtual ICollection<COT_ValorResidual> COT_ValorResiduals { get; set; } = new List<COT_ValorResidual>();
-
-    //public virtual ICollection<RC_Reestructuracion> RC_Reestructuracions { get; set; } = new List<RC_Reestructuracion>();
+    public ICollection<COT_Comision> IdComision { get; set; } = new List<COT_Comision>();
 }

@@ -14,7 +14,15 @@ public class CalculadoraStrategyFactory : ICalculadoraStrategyFactory
 
     public ICalculadoraStrategy CrearCalculadora(CalculoContextDto context)
     {
-        return _calculadoras.FirstOrDefault(c => c.AplicaPara(context))
-            ?? throw new InvalidOperationException($"No hay calculadora para el contexto: {context.TipoCotizacion}");
+        var strategy = _calculadoras.FirstOrDefault(s => s.AplicaPara(context));
+
+        if (strategy == null)
+        {
+            throw new InvalidOperationException(
+                $"No se encontró estrategia para TipoCotizacion: {context.TipoCotizacion}, " +
+                $"Agencia: {context.IdAgencia}");
+        }
+
+        return strategy;
     }
 }

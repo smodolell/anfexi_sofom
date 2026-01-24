@@ -1,5 +1,6 @@
 ﻿using Anfx.Profuturo.Sofom.Application.Features.Cotizacion.DTOs;
 using Anfx.Profuturo.Sofom.Application.Features.Cotizacion.Factories;
+using Anfx.Profuturo.Sofom.Application.Features.Cotizacion.Services;
 
 namespace Anfx.Profuturo.Sofom.Application.Features.Cotizacion.Strategies.Coordinators;
 
@@ -7,13 +8,16 @@ public class CotizacionCoordinator
 {
     private readonly ICalculadoraStrategyFactory _calculadoraFactory;
     private readonly IEnumerable<ISeguroStrategy> _seguroStrategies;
+    private readonly ITablaAmortizacionService _tablaAmortizacionService;
 
     public CotizacionCoordinator(
         ICalculadoraStrategyFactory calculadoraFactory,
-        IEnumerable<ISeguroStrategy> seguroStrategies)
+        IEnumerable<ISeguroStrategy> seguroStrategies,
+        ITablaAmortizacionService tablaAmortizacionService)
     {
         _calculadoraFactory = calculadoraFactory;
         _seguroStrategies = seguroStrategies;
+        _tablaAmortizacionService = tablaAmortizacionService;
     }
 
     public async Task<OpcionCotizadorDto> CalcularOpcion(CalculoContextDto context)
@@ -37,6 +41,15 @@ public class CotizacionCoordinator
         opcion.idPlan = context.IdPlan;
         opcion.PrestamoMenosSeguro = opcion.MontoPrestamo - opcion.Seguro;
         opcion.MontoAproximadoDeposito = opcion.MontoPrestamo - opcion.Seguro;
+
+        opcion.TablaAmortiza = await _tablaAmortizacionService.GenerarTablaAmortizacionAsync(
+         context.IdPlan,
+         context.IdPlazo,
+         context.IdAgencia,
+         context.IdPeriodicidad,
+         opcion.MontoPrestamo);
+
+
         return opcion;
     }
 

@@ -1,4 +1,5 @@
 ﻿using Anfx.Profuturo.Sofom.Application.Features.Cotizacion.DTOs;
+using Anfx.Profuturo.Sofom.Application.Features.Cotizacion.Helpers;
 using Anfx.Profuturo.Sofom.Application.Features.Documentos.DTOs;
 using Anfx.Profuturo.Sofom.Application.Interfaces;
 using Anfx.Profuturo.Sofom.Domain.Entities;
@@ -8,10 +9,12 @@ namespace Anfx.Profuturo.Sofom.Application.Features.Cotizacion.Strategies.Calcul
 public abstract class CalculadoraStrategyBase : ICalculadoraStrategy
 {
     protected readonly IUnitOfWork _unitOfWork;
+    protected readonly ICalculoHelper _calculoHelper;
 
-    protected CalculadoraStrategyBase(IUnitOfWork unitOfWork)
+    protected CalculadoraStrategyBase(IUnitOfWork unitOfWork, ICalculoHelper calculoHelper)
     {
         _unitOfWork = unitOfWork;
+        _calculoHelper = calculoHelper;
     }
 
     public abstract bool AplicaPara(CalculoContextDto context);
@@ -70,7 +73,7 @@ public abstract class CalculadoraStrategyBase : ICalculadoraStrategy
         
 
         // Asignar valores calculados
-        context.InteresAnualIVA = (context.ValorTasa / 100) * (decimal)1.16;
+        context.InteresAnualIVA = _calculoHelper.CalcularTasaConIVA(context.ValorTasa); ;
         context.PorcentajeSeguro = comision?.Porcentaje ?? 0;
 
         context.PorcentajePencion = _unitOfWork.Planes.GetPorcentajePension(
@@ -79,5 +82,20 @@ public abstract class CalculadoraStrategyBase : ICalculadoraStrategy
             context.TienePensionHijos);
     }
 
-
+    protected OpcionCotizadorDto ConstruirOpcionBase(CalculoContextDto context, decimal montoPrestamo, decimal descuentoMensual)
+    {
+        return new OpcionCotizadorDto
+        {
+            idPlan = context.IdPlan,
+            Plazo = context.Plazo?.Plazo ?? 0,
+            MontoPrestamo = montoPrestamo,
+            Seguro = 0, // Se calculará después
+            PorcentajeSeguro = context.PorcentajeSeguro,
+            DescuentoMensual = descuentoMensual,
+            Tasa = context.ValorTasa,
+            FolioConfirmacion = context.FolioConfirmacion ?? "0",
+            esReestructura = context.EsReestructura ? 1 : 0,
+            ContratosReestructura = context.ContratosReestructura ?? ""
+        };
+    }
 }

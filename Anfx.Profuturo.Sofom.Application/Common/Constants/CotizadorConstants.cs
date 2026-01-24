@@ -23,7 +23,7 @@ public class CotizadorConstants
         public const int MontoDepositar = 4;
 
         public static bool EsCapacidadDescuento(int tipo) => tipo == CapacidadDescuento;
-        public static bool EsMontoPensionSueldo(int tipo) => tipo == MontoPensionSueldo;
+        public static bool EsMontoPension(int tipo) => tipo == MontoPensionSueldo;
         public static bool EsMontoPrestamo(int tipo) => tipo == MontoPrestamo;
         public static bool EsMontoDepositar(int tipo) => tipo == MontoDepositar;
     }

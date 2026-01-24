@@ -1,5 +1,6 @@
 ﻿using Anfx.Profuturo.Sofom.Application.Common.Constants;
 using Anfx.Profuturo.Sofom.Application.Features.Cotizacion.DTOs;
+using Anfx.Profuturo.Sofom.Application.Features.Cotizacion.Helpers;
 using Anfx.Profuturo.Sofom.Application.Interfaces;
 
 namespace Anfx.Profuturo.Sofom.Application.Features.Cotizacion.Strategies.Calculadora;
@@ -7,21 +8,48 @@ namespace Anfx.Profuturo.Sofom.Application.Features.Cotizacion.Strategies.Calcul
 // 3. MontoPrestamo
 public class CalculadoraMontoPrestamo : CalculadoraStrategyBase
 {
-    public CalculadoraMontoPrestamo(IUnitOfWork unitOfWork) : base(unitOfWork)
+    public CalculadoraMontoPrestamo(IUnitOfWork unitOfWork,ICalculoHelper calculoHelper) : base(unitOfWork,calculoHelper)
     {
     }
 
     public override bool AplicaPara(CalculoContextDto context)
     {
-        return CotizadorConstants.TipoCotizacion.EsMontoPrestamo(context.TipoCotizacion);
+        return CotizadorConstants.TipoCotizacion.EsMontoPrestamo(context.TipoCotizacion) && !context.EsIMSS;
     }
 
-    public async override Task<OpcionCotizadorDto> GetOpcion(CalculoContextDto context)
+    public override async Task<OpcionCotizadorDto> GetOpcion(CalculoContextDto context)
     {
         await LoadData(context);
+        if (context.Plan == null || context.Plazo == null || context.Periodicidad == null)
+        {
+            throw new Exception("Datos de plan, plazo o periodicidad no encontrados.");
+        }
+        decimal montoPrestamo = context.MontoPrestamo;
 
+        // Para otras agencias, ajustar por pensión si no hay pensión alimenticia
+        if (context.MontoOrfandad < 1)
+        {
+            montoPrestamo = montoPrestamo * (context.PorcentajePencion / 100);
+        }
 
-        return new OpcionCotizadorDto();
+        // Calcular descuento mensual
+        decimal tasaDescuento = (decimal)_calculoHelper.CalcularTasaPeriodica(
+            context.InteresAnualIVA,
+            context.Periodicidad.NroPagosAnio);
+
+        decimal descuentoMensual = _calculoHelper.CalcularPagoPeriodico(
+            montoPrestamo,
+            tasaDescuento,
+            context.Plazo.Plazo);
+
+        // Ajustar por pensión alimenticia si existe
+        if (context.MontoOrfandad > 0)
+        {
+            decimal ajuste = context.MontoOrfandad * (context.PorcentajePencion / 100);
+            descuentoMensual = Math.Max(descuentoMensual - ajuste, 0);
+        }
+
+        return ConstruirOpcionBase(context, montoPrestamo, descuentoMensual);
     }
 }
 

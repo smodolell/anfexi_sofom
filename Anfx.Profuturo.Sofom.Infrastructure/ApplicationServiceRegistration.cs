@@ -56,6 +56,9 @@ public static class PersitenceServiceRegistration
         services.AddScoped<IUnitOfWork, UnitOfWork>();
         // Register repositories 
         services.AddScoped<ICatalogoRepository, CatalogoRepository>();
+        
+        services.AddScoped<ITablaAmortizacionRepository, TablaAmortizacionRepository>();
+
         services.AddScoped<IPlanRepository, PlanRepository>();
 
 

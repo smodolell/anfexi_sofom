@@ -25,6 +25,7 @@ public class CalculoContextDto
 
     public bool EsReestructura { get; set; }
     public string ContratosReestructura { get; set; } = "";
+    public string FolioConfirmacion { get; set; } = "";
 
 
     public COT_Plan? Plan { get; set; }

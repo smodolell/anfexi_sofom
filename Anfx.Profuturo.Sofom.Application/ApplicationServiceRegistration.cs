@@ -1,4 +1,6 @@
 ﻿using Anfx.Profuturo.Sofom.Application.Features.Cotizacion.Factories;
+using Anfx.Profuturo.Sofom.Application.Features.Cotizacion.Helpers;
+using Anfx.Profuturo.Sofom.Application.Features.Cotizacion.Services;
 using Anfx.Profuturo.Sofom.Application.Features.Cotizacion.Strategies;
 using Anfx.Profuturo.Sofom.Application.Features.Cotizacion.Strategies.Calculadora;
 using Anfx.Profuturo.Sofom.Application.Features.Cotizacion.Strategies.Coordinators;
@@ -22,10 +24,11 @@ public static class ApplicationServiceRegistration
 
 
         // Calculadora strategies 
+        services.AddScoped<ICalculoHelper, CalculoHelper>();
         services.AddScoped<ICalculadoraStrategy, CalculadoraCapacidadDescuento>();
         services.AddScoped<ICalculadoraStrategy, CalculadoraCapacidadDescuento_IMSS>();
-        services.AddScoped<ICalculadoraStrategy, CalculadoraMontoPensionSueldo>();
-        services.AddScoped<ICalculadoraStrategy, CalculadoraMontoPensionSueldo_IMSS>();
+        services.AddScoped<ICalculadoraStrategy, CalculadoraMontoPension>();
+        services.AddScoped<ICalculadoraStrategy, CalculadoraMontoPension_IMSS>();
         services.AddScoped<ICalculadoraStrategy, CalculadoraMontoPrestamo_IMSS>();
         services.AddScoped<ICalculadoraStrategy, CalculadoraMontoDepositar_IMSS>();
 
@@ -33,6 +36,8 @@ public static class ApplicationServiceRegistration
         services.AddScoped<ISeguroStrategy, SeguroPiramidalStrategy>();
         services.AddScoped<ISeguroStrategy, SeguroGastosFunerariosStrategy>();
         services.AddScoped<ISeguroStrategy, SinSeguroStrategy>();
+
+        services.AddScoped<ITablaAmortizacionService, TablaAmortizacionService>();
 
         // Registrar factory y coordinador
         services.AddScoped<ICalculadoraStrategyFactory, CalculadoraStrategyFactory>();

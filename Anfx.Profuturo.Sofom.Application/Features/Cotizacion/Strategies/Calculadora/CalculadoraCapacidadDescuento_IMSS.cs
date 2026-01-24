@@ -7,7 +7,7 @@ namespace Anfx.Profuturo.Sofom.Application.Features.Cotizacion.Strategies.Calcul
 
 public class CalculadoraCapacidadDescuento_IMSS : CalculadoraStrategyBase
 {
-    public CalculadoraCapacidadDescuento_IMSS(IUnitOfWork unitOfWork) : base(unitOfWork)
+    public CalculadoraCapacidadDescuento_IMSS(IUnitOfWork unitOfWork,ICalculoHelper calculoHelper) : base(unitOfWork,calculoHelper)
     {
     }
 
@@ -16,59 +16,52 @@ public class CalculadoraCapacidadDescuento_IMSS : CalculadoraStrategyBase
         return (CotizadorConstants.TipoCotizacion.EsCapacidadDescuento(context.TipoCotizacion) && context.EsIMSS);
     }
 
+
     public override async Task<OpcionCotizadorDto> GetOpcion(CalculoContextDto context)
     {
-        await this.LoadData(context);
+        await LoadData(context);
 
         if (context.Plan == null || context.Plazo == null || context.Periodicidad == null)
         {
             throw new Exception("Datos de plan, plazo o periodicidad no encontrados.");
         }
 
-
-        var opcion = new OpcionCotizadorDto();
-
-
-        // Configurar contexto
+        // Configurar contexto específico para tipo 1
         context.IngresosMensuales = (context.CapacidadPagoInforme * 100) / 30;
         context.MontoPrestamo = context.CapacidadPagoInforme;
 
-
-        // Calcular tasas
-        double tasaPeriodica = CalculoHelper.CalcularTasaPeriodica(
+        double tasaPeriodica = _calculoHelper.CalcularTasaPeriodica(
             context.InteresAnualIVA,
             context.Periodicidad.NroPagosAnio);
 
-        decimal descuentoMensual = CalcularDescuentoMensual(context);
-
-        // Calcular monto del préstamo
-        decimal montoPrestamo = CalculoHelper.CalcularValorPresente(descuentoMensual, (decimal)tasaPeriodica, context.Plazo.Plazo);
-
-        return new OpcionCotizadorDto
-        {
-            Plazo = context.Plazo.Plazo,
-            MontoPrestamo = montoPrestamo,
-            PorcentajeSeguro = context.PorcentajeSeguro,
-            DescuentoMensual = descuentoMensual,
-            Tasa = (decimal)tasaPeriodica,
-        };
-    }
-
-
-    private decimal CalcularDescuentoMensual(CalculoContextDto context)
-    {
+        decimal descuentoMensual;
         if (context.MontoOrfandad > 0)
         {
-            // Caso con pensión alimenticia
-            return CalculoHelper.CalcularDescuentoConPensionAlimenticia(
+            descuentoMensual = _calculoHelper.CalcularDescuentoConPensionAlimenticia(
                 context.CapacidadPagoInforme,
                 context.MontoOrfandad,
                 context.PorcentajePencion);
         }
         else
         {
-            // Caso sin pensión alimenticia
-            return context.CapacidadPagoInforme * (context.PorcentajePencion / 100);
+            descuentoMensual = context.CapacidadPagoInforme * (context.PorcentajePencion / 100);
         }
+
+        // Limitar el descuento mensual al monto disponible
+        descuentoMensual = Math.Min(descuentoMensual, context.MontoPrestamo);
+
+        // Calcular monto del préstamo
+        decimal montoPrestamo = _calculoHelper.CalcularValorPresente(
+            descuentoMensual,
+            (decimal)tasaPeriodica,
+            context.Plazo.Plazo);
+
+        // Aplicar límites del plan
+        montoPrestamo = _calculoHelper.AplicarLimitesMonto(
+            montoPrestamo,
+            context.Plan.ImporteMinimo,
+            context.Plan.ImporteMaximo);
+
+        return ConstruirOpcionBase(context, montoPrestamo, descuentoMensual);
     }
 }

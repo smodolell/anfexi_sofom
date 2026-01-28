@@ -4,7 +4,7 @@ namespace Anfx.Profuturo.Sofom.Application.Features.Cotizacion.Strategies;
 
 public interface ICalculadoraStrategy
 {
-    Task<OpcionCotizadorDto> GetOpcion(CalculoContextDto context);
+    Task<CotizadorOpcionDto> GetOpcion(CalculoContextDto context);
 
     bool AplicaPara(CalculoContextDto context);
 }

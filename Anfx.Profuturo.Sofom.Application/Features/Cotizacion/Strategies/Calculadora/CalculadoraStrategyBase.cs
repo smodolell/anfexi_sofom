@@ -19,7 +19,7 @@ public abstract class CalculadoraStrategyBase : ICalculadoraStrategy
 
     public abstract bool AplicaPara(CalculoContextDto context);
 
-    public abstract Task<OpcionCotizadorDto> GetOpcion(CalculoContextDto context);
+    public abstract Task<CotizadorOpcionDto> GetOpcion(CalculoContextDto context);
 
     protected virtual async Task LoadData(CalculoContextDto context)
     {
@@ -82,9 +82,9 @@ public abstract class CalculadoraStrategyBase : ICalculadoraStrategy
             context.TienePensionHijos);
     }
 
-    protected OpcionCotizadorDto ConstruirOpcionBase(CalculoContextDto context, decimal montoPrestamo, decimal descuentoMensual)
+    protected CotizadorOpcionDto ConstruirOpcionBase(CalculoContextDto context, decimal montoPrestamo, decimal descuentoMensual)
     {
-        return new OpcionCotizadorDto
+        return new CotizadorOpcionDto
         {
             idPlan = context.IdPlan,
             Plazo = context.Plazo?.Plazo ?? 0,
@@ -94,7 +94,7 @@ public abstract class CalculadoraStrategyBase : ICalculadoraStrategy
             DescuentoMensual = descuentoMensual,
             Tasa = context.ValorTasa,
             FolioConfirmacion = context.FolioConfirmacion ?? "0",
-            esReestructura = context.EsReestructura ? 1 : 0,
+            EsReestructura = context.EsReestructura ? 1 : 0,
             ContratosReestructura = context.ContratosReestructura ?? ""
         };
     }

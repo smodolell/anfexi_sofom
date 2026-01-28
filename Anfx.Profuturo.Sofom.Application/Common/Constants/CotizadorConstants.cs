@@ -92,6 +92,7 @@ public class CotizadorConstants
 
     // Otros valores constantes
     public const int USUARIO_DEFAULT_ASESOR = 435;
+    public const int USUARIO_DEFAULT_ASESOR_REESTRUCTURA = 344;
     public const int PERSONA_JURIDICA_DEFAULT = 1;
     public const int ESTATUS_SOLICITUD_INICIAL = 1;
 }

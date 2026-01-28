@@ -3,23 +3,40 @@ using Anfx.Profuturo.Sofom.Application.Interfaces;
 
 namespace Anfx.Profuturo.Sofom.Application.Features.Cotizacion.Services;
 
-public class TablaAmortizacionService : ITablaAmortizacionService
+public class TablaAmortizacionService(
+    ICotizadorRepository cotizadorRepository,
+    ITablaAmortizacionRepository tablaAmortizacionRepository
+) : ITablaAmortizacionService
 {
-    private readonly ITablaAmortizacionRepository _repository;
+    private readonly ICotizadorRepository _cotizadorRepository = cotizadorRepository;
+    private readonly ITablaAmortizacionRepository _tablaAmortizacionRepository = tablaAmortizacionRepository;
 
-    public TablaAmortizacionService(ITablaAmortizacionRepository repository)
-    {
-        _repository = repository;
-    }
 
-    public async Task<List<TablaAmortizaItemDto>> GenerarTablaAmortizacionAsync(
+
+
+    public async Task<List<TablaAmortizaItemDto>> GetTablaAmortizacionAsync(
         int idPlan,
         int idPlazo,
         int idAgencia,
         int idPeriodicidad,
         decimal montoSolicitar)
     {
-        return await _repository.GenerarTablaAmortizacionAsync(
+        return await _tablaAmortizacionRepository.GenerarTablaAmortizacionAsync(
             idPlan, idPlazo, idAgencia, idPeriodicidad, montoSolicitar);
+    }
+
+    public async Task<Result> GuardarTablaAmortizacionAsync(int idCotizador, List<TablaAmortizaItemDto> tablaAmortizacion)
+    {
+        try
+        {
+            await _tablaAmortizacionRepository.GuardarTablaAmortizacionAsync(idCotizador, tablaAmortizacion);
+
+            return Result.SuccessWithMessage("okas");
+        }
+        catch (Exception ex)
+        {
+
+            return Result.Error(ex.Message);
+        }
     }
 }

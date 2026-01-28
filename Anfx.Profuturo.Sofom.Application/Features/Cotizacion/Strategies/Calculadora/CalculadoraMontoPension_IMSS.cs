@@ -20,7 +20,7 @@ public class CalculadoraMontoPension_IMSS : CalculadoraStrategyBase
         );
     }
 
-    public async override Task<OpcionCotizadorDto> GetOpcion(CalculoContextDto context)
+    public async override Task<CotizadorOpcionDto> GetOpcion(CalculoContextDto context)
     {
         await LoadData(context);
         if (context.Plan == null || context.Plazo == null || context.Periodicidad == null)

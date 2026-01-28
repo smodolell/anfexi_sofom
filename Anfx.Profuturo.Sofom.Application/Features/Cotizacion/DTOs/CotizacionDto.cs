@@ -22,6 +22,6 @@ public class CotizacionDto
     public int PorcentajePensionAlimentacion { get; set; }
     public decimal MontoMinimo { get; set; }
     public decimal MontoMaximo { get; set; }
-    public List<OpcionCotizadorDto> Opciones { get; set; } = new List<OpcionCotizadorDto>();
+    public List<CotizadorOpcionDto> Opciones { get; set; } = new List<CotizadorOpcionDto>();
     public List<ErrorModel> Errores { get; set; } = new List<ErrorModel>();
 }

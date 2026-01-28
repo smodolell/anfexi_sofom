@@ -1,5 +1,6 @@
 ﻿using Anfx.Profuturo.Sofom.Application.Common.Constants;
 using Anfx.Profuturo.Sofom.Application.Common.Services;
+using Anfx.Profuturo.Sofom.Application.Features.Cotizacion.Commands;
 using Anfx.Profuturo.Sofom.Application.Features.Cotizacion.DTOs;
 using Anfx.Profuturo.Sofom.Application.Features.Cotizacion.Queries.SimularCotizacion;
 using MediatR;
@@ -116,7 +117,7 @@ public class CotizacionController(
             query.CapacidadPagoInforme = 1000;
 
 
-            
+
             var model = await _mediator.Send(query);
 
             return model;
@@ -125,5 +126,28 @@ public class CotizacionController(
         {
             throw ex;
         }
+    }
+
+
+    /// <returns></returns>
+    [HttpPost]
+    [Route("api/cotizacion/")]
+    public async Task<IActionResult> Cotizacion(CotizadorOpcionDto model)
+    {
+
+        try
+        {
+            var respuesta = await _mediator.Send(new ConfirmarCotizacionCommand(model));
+            if (respuesta.IsSuccess)
+            {
+                return Ok(respuesta);
+            }
+            return BadRequest(respuesta.Errors);
+        }
+        catch (Exception ex)
+        {
+            return BadRequest(ex.Message);
+        }
+
     }
 }

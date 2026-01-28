@@ -1,4 +1,5 @@
-﻿using Anfx.Profuturo.Sofom.Application.Features.Cotizacion.DTOs;
+﻿using Anfx.Profuturo.Sofom.Application.Common.Services;
+using Anfx.Profuturo.Sofom.Application.Features.Cotizacion.DTOs;
 using Anfx.Profuturo.Sofom.Application.Interfaces;
 using Anfx.Profuturo.Sofom.Infrastructure.Persitence;
 using Microsoft.Data.SqlClient;
@@ -7,9 +8,13 @@ using Microsoft.EntityFrameworkCore;
 namespace Anfx.Profuturo.Sofom.Infrastructure.Repositories;
 
 
-public class TablaAmortizacionRepository(ApplicationDbContext dbContext) : ITablaAmortizacionRepository
+public class TablaAmortizacionRepository(
+    ApplicationDbContext dbContext,
+    IConsecutivoService consecutivoService
+    ) : ITablaAmortizacionRepository
 {
     private readonly ApplicationDbContext _dbContext = dbContext;
+    private readonly IConsecutivoService _consecutivoService = consecutivoService;
 
     public async Task<FrecuenciaPagoDto> ObtenerFrecuenciaPagoAsync(int idAgencia, int idPeriodicidad)
     {
@@ -75,6 +80,84 @@ public class TablaAmortizacionRepository(ApplicationDbContext dbContext) : ITabl
             .ToListAsync();
 
         return tablaAmortizacion;
+    }
+
+
+
+    public async Task<int> GuardarTablaAmortizacionAsync(
+       int idCotizador,
+       List<TablaAmortizaItemDto> tablaAmortizacionDto)
+    {
+        using var transaction = await _dbContext.Database.BeginTransactionAsync();
+
+        try
+        {
+
+            var cot = await _dbContext.COT_Cotizador
+                .Include(c => c.IdPlanNavigation)
+                .FirstAsync(r => r.IdCotizador == idCotizador);
+
+            var plazo = await _dbContext.COT_Plazo
+                           .Where(r => r.IdPlazo == cot.IdPlazo)
+                           .Select(r => r.Plazo)
+                           .FirstAsync();
+
+            // 2. Obtener clave consecutiva usando el servicio
+            var consecutivo = await _consecutivoService
+                .ObtenerSiguienteConsecutivoAsync("COT_TablaAmortizacion");
+
+            if (!consecutivo.Success)
+            {
+                throw new InvalidOperationException($"Error al obtener consecutivo: {consecutivo.ErrorMessage}");
+            }
+
+            // Ajustar clave según la lógica original
+            var clave = consecutivo.ConsecutivoGenerado - plazo;
+
+            // 3. Mapear y guardar registros
+            var tablaEntities = new List<COT_TablaAmortiza>();
+            var fechaAlta = DateTime.Now;
+
+            foreach (var itemDto in tablaAmortizacionDto)
+            {
+                var entity = new COT_TablaAmortiza
+                {
+                    IdTablaAmortiza = clave + itemDto.NoPago,
+                    IdTipoTabla = 1,
+                    IdCotizador = idCotizador,
+                    NoPago = itemDto.NoPago,
+                    FecVencimiento = itemDto.FecVencimiento,
+                    Capital = itemDto.Capital,
+                    Interes = itemDto.Interes,
+                    IVA = itemDto.IVA,
+                    Total = itemDto.Total,
+                    SaldoInicial = itemDto.SaldoInicial,
+                    SaldoFinal = itemDto.SaldoFinal,
+                    //ServicioMedico = itemDto.ServicioMedico,
+                    RequiereCalculo = false,
+                    VersionTabla = 0,
+                    Procesado = false,
+                    EsValorResidual = false,
+
+                };
+                tablaEntities.Add(entity);
+            }
+
+            // 4. Guardar en lote
+            await _dbContext.COT_TablaAmortiza.AddRangeAsync(tablaEntities);
+            await _dbContext.SaveChangesAsync();
+
+            await _consecutivoService.ReiniciarConsecutivoAsync("COT_TablaAmortizacion", tablaEntities.Max(m => m.IdTablaAmortiza)); 
+
+            await transaction.CommitAsync();
+
+            return tablaEntities.Count;
+        }
+        catch
+        {
+            await transaction.RollbackAsync();
+            throw;
+        }
     }
 }
 

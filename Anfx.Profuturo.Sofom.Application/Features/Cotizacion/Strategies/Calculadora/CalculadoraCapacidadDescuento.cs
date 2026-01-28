@@ -20,7 +20,7 @@ public class CalculadoraCapacidadDescuento : CalculadoraStrategyBase
         return (CotizadorConstants.TipoCotizacion.EsCapacidadDescuento(context.TipoCotizacion) && !context.EsIMSS);
     }
 
-    public override async Task<OpcionCotizadorDto> GetOpcion(CalculoContextDto context)
+    public override async Task<CotizadorOpcionDto> GetOpcion(CalculoContextDto context)
     {
         await LoadData(context);
 

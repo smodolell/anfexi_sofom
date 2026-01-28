@@ -2,6 +2,8 @@
 using Anfx.Profuturo.Sofom.Domain.Entities;
 using Anfx.Profuturo.Sofom.Infrastructure.Persitence;
 using Microsoft.EntityFrameworkCore;
+using System.Diagnostics.Contracts;
+using System.Numerics;
 
 namespace Anfx.Profuturo.Sofom.Infrastructure.Repositories;
 
@@ -9,10 +11,10 @@ public class PlanRepository(ApplicationDbContext dbContext) : IPlanRepository
 {
     private readonly ApplicationDbContext _dbContext = dbContext;
 
-    public async Task<COT_Plan?> GetPlanByIdAsync(int idPlan, CancellationToken cancellationToken = default)
+    public async Task<COT_Plan?> GetByIdAsync(int idPlan, CancellationToken cancellationToken = default)
     {
         return await _dbContext.COT_Plan
-            .Include(i => i.COT_PlanPlazo)           
+            .Include(i => i.COT_PlanPlazo)
             .SingleOrDefaultAsync(r => r.IdPlan == idPlan, cancellationToken);
     }
 
@@ -60,5 +62,16 @@ public class PlanRepository(ApplicationDbContext dbContext) : IPlanRepository
             _ => 0
         };
 
+    }
+
+    public async Task<decimal> ObtenerMaximoPorcentajeComisionAsync(int idPlan)
+    {
+        var montoSeguro = await _dbContext.COT_PlanComision
+            .Where(s => s.IdPlan == idPlan)
+            .MaxAsync(w => w.IdComisionNavigation.Porcentaje);
+        montoSeguro ??= 0.0m;
+        montoSeguro = montoSeguro / 100.0m;
+
+        return montoSeguro ?? 0;
     }
 }

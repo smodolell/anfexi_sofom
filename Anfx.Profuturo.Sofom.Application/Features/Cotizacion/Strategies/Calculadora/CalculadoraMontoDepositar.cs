@@ -17,7 +17,7 @@ public class CalculadoraMontoDepositar : CalculadoraStrategyBase
         return CotizadorConstants.TipoCotizacion.EsMontoDepositar(context.TipoCotizacion) && !context.EsIMSS;
     }
 
-    public override async Task<OpcionCotizadorDto> GetOpcion(CalculoContextDto context)
+    public override async Task<CotizadorOpcionDto> GetOpcion(CalculoContextDto context)
     {
         await LoadData(context);
         if (context.Plan == null || context.Plazo == null || context.Periodicidad == null)

@@ -34,13 +34,13 @@ public class SimularCotizacionQueryHandler : IRequestHandler<SimularCotizacionQu
             //}
 
 
-            var plan = await _unitOfWork.Planes.GetPlanByIdAsync(request.IdPlan, cancellationToken);
+            var plan = await _unitOfWork.Planes.GetByIdAsync(request.IdPlan, cancellationToken);
             plan ??= await _unitOfWork.Planes.GetPlanDefault();
 
 
             var planPazos = await _unitOfWork.Planes.GetPlanPlazosByPlanIdAsync(request.IdPlan, cancellationToken);
 
-            model.Opciones = new List<OpcionCotizadorDto>();
+            model.Opciones = new List<CotizadorOpcionDto>();
 
             foreach (var planPlazo in planPazos)
             {
@@ -59,7 +59,7 @@ public class SimularCotizacionQueryHandler : IRequestHandler<SimularCotizacionQu
         return model;
     }
 
-    private async Task<OpcionCotizadorDto?> CalcularOpcionParaPlazo(SimularCotizacionQuery query,COT_PlanPlazo planPlazo)
+    private async Task<CotizadorOpcionDto?> CalcularOpcionParaPlazo(SimularCotizacionQuery query,COT_PlanPlazo planPlazo)
     {
 
 

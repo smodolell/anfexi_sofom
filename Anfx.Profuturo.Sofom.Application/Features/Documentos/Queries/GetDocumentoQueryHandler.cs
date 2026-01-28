@@ -25,7 +25,7 @@ internal class GetDocumentoQueryHandler : IRequestHandler<GetDocumentoQuery, Api
 
        var  nombreArchivo = _unitOfWork.Documentos.GetNombreDocumento(request.IdTipoDocumento);
 
-        var cotizador = await _unitOfWork.Cotizadores.GetByIdFolio(result.Folio);
+        var cotizador = await _unitOfWork.Cotizadores.GetByIdFolioAsync(result.Folio);
         if (cotizador != null)
         {
             var idSolicitud = cotizador.OT_Solicitud.First().IdSolicitud;

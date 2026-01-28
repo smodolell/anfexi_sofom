@@ -20,7 +20,7 @@ public class CotizacionCoordinator
         _tablaAmortizacionService = tablaAmortizacionService;
     }
 
-    public async Task<OpcionCotizadorDto> CalcularOpcion(CalculoContextDto context)
+    public async Task<CotizadorOpcionDto> CalcularOpcion(CalculoContextDto context)
     {
         // 1. Obtener calculadora principal
         var calculadora = _calculadoraFactory.CrearCalculadora(context);
@@ -42,7 +42,7 @@ public class CotizacionCoordinator
         opcion.PrestamoMenosSeguro = opcion.MontoPrestamo - opcion.Seguro;
         opcion.MontoAproximadoDeposito = opcion.MontoPrestamo - opcion.Seguro;
 
-        opcion.TablaAmortiza = await _tablaAmortizacionService.GenerarTablaAmortizacionAsync(
+        opcion.TablaAmortiza = await _tablaAmortizacionService.GetTablaAmortizacionAsync(
          context.IdPlan,
          context.IdPlazo,
          context.IdAgencia,

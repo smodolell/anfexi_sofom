@@ -1,24 +1,28 @@
-﻿using Anfx.Profuturo.Sofom.Application.Features.Cotizacion.Factories;
+﻿using FluentValidation;
+using Microsoft.Extensions.DependencyInjection;
+using System.Reflection;
+using Anfx.Profuturo.Sofom.Application.Features.Contratos.Services;
+using Anfx.Profuturo.Sofom.Application.Features.Cotizacion.Factories;
 using Anfx.Profuturo.Sofom.Application.Features.Cotizacion.Helpers;
 using Anfx.Profuturo.Sofom.Application.Features.Cotizacion.Services;
 using Anfx.Profuturo.Sofom.Application.Features.Cotizacion.Strategies;
 using Anfx.Profuturo.Sofom.Application.Features.Cotizacion.Strategies.Calculadora;
 using Anfx.Profuturo.Sofom.Application.Features.Cotizacion.Strategies.Coordinators;
 using Anfx.Profuturo.Sofom.Application.Features.Cotizacion.Strategies.Seguro;
-using AutoMapper;
-using Microsoft.Extensions.DependencyInjection;
-using System.Reflection;
+using Anfx.Profuturo.Sofom.Application.Features.Solicitudes.Services;
+
 namespace Anfx.Profuturo.Sofom.Application;
 
 public static class ApplicationServiceRegistration
 {
     public static IServiceCollection AddApplicationServices(this IServiceCollection services)
-    {        // Register MediatR for CQRS pattern    
-                services.AddMediatR(configuration=> {
+    {
 
-                    configuration.RegisterServicesFromAssemblies(Assembly.GetExecutingAssembly());
-
-                    });
+        services.AddValidatorsFromAssemblyContaining<Dummy>();
+        // Register MediatR for CQRS pattern    
+        services.AddMediatR(configuration=> {
+            configuration.RegisterServicesFromAssemblies(Assembly.GetExecutingAssembly());
+        });
         // Register AutoMapper for object mapping     
         services.AddAutoMapper(Assembly.GetExecutingAssembly());
 
@@ -37,7 +41,11 @@ public static class ApplicationServiceRegistration
         services.AddScoped<ISeguroStrategy, SeguroGastosFunerariosStrategy>();
         services.AddScoped<ISeguroStrategy, SinSeguroStrategy>();
 
+        services.AddScoped<ICotizadorService, CotizadorService>();
+        services.AddScoped<ISolicitudService, SolicitudService>();
         services.AddScoped<ITablaAmortizacionService, TablaAmortizacionService>();
+        services.AddScoped<IFolioService, FolioService>();
+        services.AddScoped<IReestructuracionService, ReestructuracionService>();
 
         // Registrar factory y coordinador
         services.AddScoped<ICalculadoraStrategyFactory, CalculadoraStrategyFactory>();
@@ -46,3 +54,4 @@ public static class ApplicationServiceRegistration
         return services; 
     }
 }
+class Dummy { }

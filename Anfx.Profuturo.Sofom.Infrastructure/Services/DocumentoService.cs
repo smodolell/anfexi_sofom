@@ -104,12 +104,12 @@ internal class DocumentoService(
 
         decimal suma = 0;
         decimal monto = 0;
-        DateOnly fecha = new DateOnly();
+        DateTime fecha = new DateTime();
         foreach (var item in oCotizacion.COT_TablaAmortiza)
         {
             if (item.NoPago == 1)
             {
-                fecha = (DateOnly)item.FecInicial.Value;
+                fecha = (DateTime)item.FecInicial;
             }
             suma = (decimal)(suma + item.Capital);
             monto = (decimal)(monto + item.Total);
@@ -630,7 +630,7 @@ internal class DocumentoService(
                     index = index + 1;
 
                     cell1.Phrase = new Phrase(item.NoPago.ToString(), fntTableFont);
-                    DateOnly fechaVencimiento = (DateOnly)item.FecVencimiento;
+                    DateTime fechaVencimiento = (DateTime)item.FecVencimiento;
                     cell2.Phrase = new Phrase(fechaVencimiento.ToShortDateString(), fntTableFont);
                     cell3.Phrase = new Phrase("$" + item.SaldoInicial.Value.ToString("N"), fntTableFont);
                     cell4.Phrase = new Phrase("$" + item.Capital.Value.ToString("N"), fntTableFont);
@@ -4056,12 +4056,12 @@ internal class DocumentoService(
 
             decimal suma = 0;
             decimal monto = 0;
-            DateOnly fecha = new DateOnly();
+            DateTime fecha = new DateTime();
             foreach (var item in oCotizacion.COT_TablaAmortiza)
             {
                 if (item.NoPago == 1)
                 {
-                    fecha = (DateOnly)item.FecInicial;
+                    fecha = (DateTime)item.FecInicial;
                 }
                 suma = (decimal)(suma + item.Capital);
                 monto = (decimal)(monto + item.Total);

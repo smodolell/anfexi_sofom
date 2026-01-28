@@ -19,7 +19,7 @@ internal class GuardarExpedienteCommandHandler(IUnitOfWork unitOfWork) : IReques
         try
         {
             var cotizador = await _unitOfWork.Cotizadores
-                .GetByIdFolio(request.Folio);
+                .GetByIdFolioAsync(request.Folio);
 
             if (cotizador == null)
             {

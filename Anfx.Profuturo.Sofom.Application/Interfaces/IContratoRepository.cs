@@ -1,4 +1,6 @@
-﻿namespace Anfx.Profuturo.Sofom.Application.Interfaces;
+﻿using Anfx.Profuturo.Sofom.Domain.Entities;
+
+namespace Anfx.Profuturo.Sofom.Application.Interfaces;
 
 public interface IContratoRepository
 {
@@ -9,4 +11,8 @@ public interface IContratoRepository
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
     Task<decimal> GetTasaByContratos(List<string> contratos, CancellationToken cancellationToken = default);
+
+    Task<Contrato?> GetByIdAsync(int idContrato);
+    Task<Contrato?> GetByClaveContrato(string contrato);
+
 }

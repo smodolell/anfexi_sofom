@@ -1,10 +1,10 @@
 ﻿namespace Anfx.Profuturo.Sofom.Application.Features.Cotizacion.DTOs;
 
-public class OpcionCotizadorDto
+public class CotizadorOpcionDto
 {
     
     public string FolioConfirmacion { get; set; } = string.Empty;
-    public int? esReestructura { get; set; }
+    public int? EsReestructura { get; set; }
 
     /// <summary>
     /// Contrato a Restructurar

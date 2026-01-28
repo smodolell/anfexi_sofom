@@ -1,6 +1,6 @@
 ﻿namespace Anfx.Profuturo.Sofom.Application.Interfaces;
 
-public interface IUnitOfWork
+public interface IUnitOfWork : IDisposable
 {
 
 
@@ -17,6 +17,15 @@ public interface IUnitOfWork
     Task<int> SaveAsync(CancellationToken cancellationToken = default);
 
 
-    //int GetConsecutivoId(string nombreTabla);
+    Task BeginTransactionAsync(CancellationToken cancellationToken = default);
+
+
+    Task CommitTransactionAsync(CancellationToken cancellationToken = default);
+
+
+    Task RollbackTransactionAsync(CancellationToken cancellationToken = default);
+
+
+
 }
 

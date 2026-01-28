@@ -1,5 +1,6 @@
 ﻿using Anfx.Profuturo.Sofom.Application.Common.Services;
 using Anfx.Profuturo.Sofom.Application.Features.Documentos.Services;
+using Anfx.Profuturo.Sofom.Application.Features.Solicitudes.Services;
 using Anfx.Profuturo.Sofom.Application.Interfaces;
 using Anfx.Profuturo.Sofom.Infrastructure.Persitence;
 using Anfx.Profuturo.Sofom.Infrastructure.Repositories;
@@ -54,19 +55,34 @@ public static class PersitenceServiceRegistration
 
         // Register Unit of Work
         services.AddScoped<IUnitOfWork, UnitOfWork>();
+
+
         // Register repositories 
+        //Solicitud
+        services.AddScoped<ISolicitudRepository, SolicitudRepository>();
+        services.AddScoped<ISolicitudCotizadorRepository, SolicitudCotizadorRepository>();
+        services.AddScoped<ISolicitanteRepository, SolicitanteRepository>();
+        services.AddScoped<IFaseRepository, FaseRepository>();
+        services.AddScoped<IContratoRepository, ContratoRepository>();
+        services.AddScoped<IReestructuracionRepository, ReestructuracionRepository>();
+        services.AddScoped<ICotizadorRepository, CotizadorRepository>();
+        services.AddScoped<IAgenciaRepository, AgenciaRepository>();
         services.AddScoped<ICatalogoRepository, CatalogoRepository>();
-        
         services.AddScoped<ITablaAmortizacionRepository, TablaAmortizacionRepository>();
-
         services.AddScoped<IPlanRepository, PlanRepository>();
-
-
+        
+        
         services.AddScoped<IConsecutivoService, ConsecutivoService>();
         services.AddScoped<IBitacoraService, BitacoraService>();
         services.AddScoped<IServicioBase, ServicioBase>();
         services.AddScoped<IFaseService, FaseService>();
         services.AddScoped<IDocumentoService, DocumentoService>();
+
+
+        
+
+
+
         return services;
     }
 }

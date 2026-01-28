@@ -11,11 +11,11 @@ public partial class COT_TablaAmortiza
 
     public int IdCotizador { get; set; }
 
-    public DateOnly? FecInicial { get; set; }
+    public DateTime? FecInicial { get; set; }
 
-    public DateOnly? FecFinal { get; set; }
+    public DateTime? FecFinal { get; set; }
 
-    public DateOnly? FecVencimiento { get; set; }
+    public DateTime? FecVencimiento { get; set; }
 
     public int? NoPago { get; set; }
 

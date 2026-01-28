@@ -11,7 +11,7 @@ internal class GetEstatusTramiteQueryHandler(IUnitOfWork unitOfWork, IFaseServic
 
     public async Task<ApiResponseDto<DocumentDto>> Handle(GetEstatusTramiteQuery request, CancellationToken cancellationToken)
     {
-        var cot_cotiza = await _unitOfWork.Cotizadores.GetByIdFolio(request.Folio); 
+        var cot_cotiza = await _unitOfWork.Cotizadores.GetByIdFolioAsync(request.Folio); 
         if(cot_cotiza == null)
         {
             return ApiResponseDto<DocumentDto>.NotFoundResponse("No se encontró el cotizador con el folio proporcionado.");

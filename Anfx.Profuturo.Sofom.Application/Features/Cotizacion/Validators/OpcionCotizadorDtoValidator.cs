@@ -1,5 +1,5 @@
-﻿using Anfx.Profuturo.Sofom.Application.Features.Cotizacion.DTOs;
-using Anfx.Profuturo.Sofom.Application.Interfaces;
+﻿using Anfx.Profuturo.Sofom.Application.Common.Interfaces.Repositories;
+using Anfx.Profuturo.Sofom.Application.Features.Cotizacion.DTOs;
 using FluentValidation;
 
 namespace Anfx.Profuturo.Sofom.Application.Features.Cotizacion.Validators;

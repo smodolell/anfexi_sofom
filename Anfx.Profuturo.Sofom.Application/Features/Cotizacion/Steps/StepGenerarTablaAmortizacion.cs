@@ -1,7 +1,7 @@
 ﻿using Anfx.Profuturo.Sofom.Application.Common.Saga;
 using Anfx.Profuturo.Sofom.Application.Features.Cotizacion.Services;
 
-namespace Anfx.Profuturo.Sofom.Application.Features.Cotizacion.Sagas;
+namespace Anfx.Profuturo.Sofom.Application.Features.Cotizacion.Steps;
 
 class StepGenerarTablaAmortizacion(ITablaAmortizacionService tablaAmortizacionService) : ISagaStep<ConfirmarCotizacionContext>
 {

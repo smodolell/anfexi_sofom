@@ -1,5 +1,5 @@
 ﻿using Anfx.Profuturo.Sofom.Application.Common.Constants;
-using Anfx.Profuturo.Sofom.Application.Common.Services;
+using Anfx.Profuturo.Sofom.Application.Common.Interfaces.Services;
 using Anfx.Profuturo.Sofom.Application.Features.Cotizacion.Commands;
 using Anfx.Profuturo.Sofom.Application.Features.Cotizacion.DTOs;
 using Anfx.Profuturo.Sofom.Application.Features.Cotizacion.Queries.SimularCotizacion;
@@ -87,7 +87,7 @@ public class CotizacionController(
     }
 
     [HttpGet]
-    [Route("api/cotizador-test")]
+    [Route("api/cotizador-test-1")]
     public async Task<CotizacionDto> CotizadorTest(
                                      )
     {
@@ -128,6 +128,60 @@ public class CotizacionController(
         }
     }
 
+
+
+    [HttpGet]
+    [Route("api/cotizador-validator")]
+    public async Task<IActionResult> CotizadorTestValidator(
+        int TipoCotizacion,
+        int IdPlan
+    )
+    {
+
+        var query = new SimularCotizacionQuery();
+        try
+        {
+
+
+            //model.FechaNacimiento = FechaNacimiento;
+            //model.IngresosMensuales = IngresosMensuales;
+            //model.PensionHijos = PensionHijos;
+            //model.MontoPensionHijos = MontoPensionHijos;
+            //model.TipoPension = TipoPension;
+            //model.CapacidadPagoInforme = Monto;
+
+            //model.SeguroGastosFunerarios = SeguroGastosFunerarios;
+            //model.esReestructura = esReestructura;
+            //model.contratosReestructura = contratosReestructura;
+            //model.PorcentajePensionAlimentacion = porcentajePensionAlimentacion ?? 0;
+
+            query.TipoCotizacion = TipoCotizacion;
+            query.IdPlan = IdPlan;
+            query.IdAgencia = CotizadorConstants.ID_AGENCIA_IMSS;
+            query.IdPension = 1;
+            query.MontoPrestamo = 50000;
+            query.CapacidadPagoInforme = 1000;
+
+
+
+            var result = await _mediator.Send(query);
+
+            if (result.IsSuccess)
+            {
+                return Ok(result.Value);
+            }
+            else
+            {
+                return BadRequest(result);
+            }
+
+
+        }
+        catch (Exception ex)
+        {
+            throw ex;
+        }
+    }
 
     /// <returns></returns>
     [HttpPost]

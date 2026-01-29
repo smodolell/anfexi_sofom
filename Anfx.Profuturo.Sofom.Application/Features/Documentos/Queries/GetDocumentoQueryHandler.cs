@@ -1,6 +1,6 @@
-﻿using Anfx.Profuturo.Sofom.Application.Features.Documentos.DTOs;
+﻿using Anfx.Profuturo.Sofom.Application.Common.Interfaces.Persistence;
+using Anfx.Profuturo.Sofom.Application.Features.Documentos.DTOs;
 using Anfx.Profuturo.Sofom.Application.Features.Documentos.Services;
-using Anfx.Profuturo.Sofom.Application.Interfaces;
 
 namespace Anfx.Profuturo.Sofom.Application.Features.Documentos.Queries;
 
@@ -25,7 +25,7 @@ internal class GetDocumentoQueryHandler : IRequestHandler<GetDocumentoQuery, Api
 
        var  nombreArchivo = _unitOfWork.Documentos.GetNombreDocumento(request.IdTipoDocumento);
 
-        var cotizador = await _unitOfWork.Cotizadores.GetByIdFolioAsync(result.Folio);
+        var cotizador = await _unitOfWork.Cotizadores.GetByFolioAsync(result.Folio);
         if (cotizador != null)
         {
             var idSolicitud = cotizador.OT_Solicitud.First().IdSolicitud;

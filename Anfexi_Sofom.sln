@@ -1,6 +1,6 @@
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.5.2.0
+# Visual Studio Version 18
+VisualStudioVersion = 18.2.11415.280
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Anfx.Profuturo.Sofom.Api", "Anfx.Profuturo.Sofom.Api\Anfx.Profuturo.Sofom.Api.csproj", "{CF5C695C-1CCB-2B92-A1FB-0D5CE1E041AC}"
 EndProject

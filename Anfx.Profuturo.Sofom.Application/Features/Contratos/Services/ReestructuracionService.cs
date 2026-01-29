@@ -1,7 +1,9 @@
 ﻿using Anfx.Profuturo.Sofom.Application.Common.Constants;
+using Anfx.Profuturo.Sofom.Application.Common.Interfaces.Persistence;
+using Anfx.Profuturo.Sofom.Application.Common.Interfaces.Repositories;
 using Anfx.Profuturo.Sofom.Application.Features.Cotizacion.DTOs;
 using Anfx.Profuturo.Sofom.Application.Features.Cotizacion.Services;
-using Anfx.Profuturo.Sofom.Application.Interfaces;
+using Anfx.Profuturo.Sofom.Domain.Entities;
 
 namespace Anfx.Profuturo.Sofom.Application.Features.Contratos.Services;
 
@@ -26,6 +28,7 @@ public class ReestructuracionService(
     private readonly IFolioService _folioService = folioService;
     private readonly ICatalogoRepository _catalogoRepository = catalogoRepository;
     private readonly ILogger<ReestructuracionService> _logger = logger;
+
 
     public async Task<Result<ReestructuracionResult>> IniciarReestructuracion(string contratos, int idAsesor)
     {

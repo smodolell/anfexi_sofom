@@ -1,14 +1,14 @@
 ﻿using Anfx.Profuturo.Sofom.Application.Common.Constants;
+using Anfx.Profuturo.Sofom.Application.Common.Interfaces.Persistence;
 using Anfx.Profuturo.Sofom.Application.Features.Cotizacion.DTOs;
 using Anfx.Profuturo.Sofom.Application.Features.Cotizacion.Helpers;
-using Anfx.Profuturo.Sofom.Application.Interfaces;
 
 namespace Anfx.Profuturo.Sofom.Application.Features.Cotizacion.Strategies.Calculadora;
 
 // 2. MontoPensionSueldo  IMSS
 public class CalculadoraMontoPension_IMSS : CalculadoraStrategyBase
 {
-    public CalculadoraMontoPension_IMSS(IUnitOfWork unitOfWork,ICalculoHelper calculoHelper) : base(unitOfWork, calculoHelper)
+    public CalculadoraMontoPension_IMSS(IPlanRepository planRepository, IContratoRepository contratoRepository, ICatalogoRepository catalogoRepository, ICalculoHelper calculoHelper) : base(planRepository, contratoRepository, catalogoRepository, calculoHelper)
     {
     }
 

@@ -1,5 +1,6 @@
-﻿using Anfx.Profuturo.Sofom.Application.Features.Documentos.DTOs;
-using Anfx.Profuturo.Sofom.Application.Interfaces;
+﻿using Anfx.Profuturo.Sofom.Application.Common.Interfaces.Persistence;
+using Anfx.Profuturo.Sofom.Application.Common.Interfaces.Services;
+using Anfx.Profuturo.Sofom.Application.Features.Documentos.DTOs;
 
 
 namespace Anfx.Profuturo.Sofom.Application.Features.Documentos.Queries;
@@ -11,7 +12,7 @@ internal class GetEstatusTramiteQueryHandler(IUnitOfWork unitOfWork, IFaseServic
 
     public async Task<ApiResponseDto<DocumentDto>> Handle(GetEstatusTramiteQuery request, CancellationToken cancellationToken)
     {
-        var cot_cotiza = await _unitOfWork.Cotizadores.GetByIdFolioAsync(request.Folio); 
+        var cot_cotiza = await _unitOfWork.Cotizadores.GetByFolioAsync(request.Folio); 
         if(cot_cotiza == null)
         {
             return ApiResponseDto<DocumentDto>.NotFoundResponse("No se encontró el cotizador con el folio proporcionado.");

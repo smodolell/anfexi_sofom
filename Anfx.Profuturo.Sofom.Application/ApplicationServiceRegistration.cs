@@ -1,6 +1,5 @@
-﻿using FluentValidation;
-using Microsoft.Extensions.DependencyInjection;
-using System.Reflection;
+﻿using Anfx.Profuturo.Sofom.Application.Common.Interfaces.Services;
+using Anfx.Profuturo.Sofom.Application.Common.Saga;
 using Anfx.Profuturo.Sofom.Application.Features.Contratos.Services;
 using Anfx.Profuturo.Sofom.Application.Features.Cotizacion.Factories;
 using Anfx.Profuturo.Sofom.Application.Features.Cotizacion.Helpers;
@@ -9,7 +8,12 @@ using Anfx.Profuturo.Sofom.Application.Features.Cotizacion.Strategies;
 using Anfx.Profuturo.Sofom.Application.Features.Cotizacion.Strategies.Calculadora;
 using Anfx.Profuturo.Sofom.Application.Features.Cotizacion.Strategies.Coordinators;
 using Anfx.Profuturo.Sofom.Application.Features.Cotizacion.Strategies.Seguro;
-using Anfx.Profuturo.Sofom.Application.Features.Solicitudes.Services;
+using Anfx.Profuturo.Sofom.Application.Features.Solicitudes.Factories;
+using Anfx.Profuturo.Sofom.Application.Features.Solicitudes.Steps;
+using Anfx.Profuturo.Sofom.Application.Services;
+using FluentValidation;
+using Microsoft.Extensions.DependencyInjection;
+using System.Reflection;
 
 namespace Anfx.Profuturo.Sofom.Application;
 
@@ -50,6 +54,23 @@ public static class ApplicationServiceRegistration
         // Registrar factory y coordinador
         services.AddScoped<ICalculadoraStrategyFactory, CalculadoraStrategyFactory>();
         services.AddScoped<CotizacionCoordinator>();
+
+
+
+        services.AddTransient(typeof(ISagaOrchestrator<>), typeof(SagaOrchestrator<>));
+
+        //Solicitud
+        services.AddScoped<ISolicitudSagaFactory, SolicitudSagaFactory>();
+        services.AddScoped<ActualizarFaseReestructuraStep>();
+        services.AddScoped<ActualizarFaseStep>();
+        services.AddScoped<ActualizarSolicitanteStep>();
+        services.AddScoped<ActualizarSolicitudReestructuraStep>();
+        services.AddScoped<BuscarColoniaStep>();
+        services.AddScoped<CrearExpedienteStep>();
+        services.AddScoped<CrearSolicitanteStep>();
+        services.AddScoped<CreateSolicitudContext>();
+        services.AddScoped<GeneraUsuarioOneClicStep>();
+        services.AddScoped<GuardarDatosAdicionalesStep>();
 
         return services; 
     }

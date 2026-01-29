@@ -1,7 +1,7 @@
-﻿using Anfx.Profuturo.Sofom.Application.Common.Saga;
-using Anfx.Profuturo.Sofom.Application.Features.Solicitudes.Services;
+﻿using Anfx.Profuturo.Sofom.Application.Common.Interfaces.Services;
+using Anfx.Profuturo.Sofom.Application.Common.Saga;
 
-namespace Anfx.Profuturo.Sofom.Application.Features.Cotizacion.Sagas;
+namespace Anfx.Profuturo.Sofom.Application.Features.Cotizacion.Steps;
 
 class StepCrearSolicitud(ISolicitudService solicitudService) : ISagaStep<ConfirmarCotizacionContext>
 {

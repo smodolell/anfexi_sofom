@@ -1,4 +1,4 @@
-﻿using Anfx.Profuturo.Sofom.Application.Interfaces;
+﻿using Anfx.Profuturo.Sofom.Application.Common.Interfaces.Repositories;
 using Anfx.Profuturo.Sofom.Infrastructure.Persitence;
 
 namespace Anfx.Profuturo.Sofom.Infrastructure.Repositories;

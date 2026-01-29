@@ -1,19 +1,24 @@
 ﻿using Anfx.Profuturo.Sofom.Application.Features.Cotizacion.DTOs;
 using Anfx.Profuturo.Sofom.Application.Features.Cotizacion.Helpers;
-using Anfx.Profuturo.Sofom.Application.Features.Documentos.DTOs;
-using Anfx.Profuturo.Sofom.Application.Interfaces;
-using Anfx.Profuturo.Sofom.Domain.Entities;
 
 namespace Anfx.Profuturo.Sofom.Application.Features.Cotizacion.Strategies.Calculadora;
 
 public abstract class CalculadoraStrategyBase : ICalculadoraStrategy
 {
-    protected readonly IUnitOfWork _unitOfWork;
+    protected readonly IPlanRepository _planRepository;
+    protected readonly IContratoRepository _contratoRepository;
+    protected readonly ICatalogoRepository _catalogoRepository;
     protected readonly ICalculoHelper _calculoHelper;
 
-    protected CalculadoraStrategyBase(IUnitOfWork unitOfWork, ICalculoHelper calculoHelper)
+    protected CalculadoraStrategyBase(
+        IPlanRepository planRepository,
+        IContratoRepository contratoRepository,
+        ICatalogoRepository catalogoRepository,
+        ICalculoHelper calculoHelper)
     {
-        _unitOfWork = unitOfWork;
+        _planRepository = planRepository;
+        this._contratoRepository = contratoRepository;
+        _catalogoRepository = catalogoRepository;
         _calculoHelper = calculoHelper;
     }
 
@@ -24,7 +29,7 @@ public abstract class CalculadoraStrategyBase : ICalculadoraStrategy
     protected virtual async Task LoadData(CalculoContextDto context)
     {
         // Cargar plan
-        var plan = await _unitOfWork.Planes.GetPlanByIdWithDetailAsync(context.IdPlan);
+        var plan = await _planRepository.GetPlanByIdWithDetailAsync(context.IdPlan);
         
         if (plan == null)
             throw new InvalidOperationException($"No se encontró el plan con ID {context.IdPlan}");
@@ -42,7 +47,7 @@ public abstract class CalculadoraStrategyBase : ICalculadoraStrategy
             .FirstOrDefault(r => r.IdPlazo == context.IdPlazo)?.IdPlazoNavigation;
 
         // Cargar periodicidad
-        var periodicidad = await _unitOfWork.Catalogos.GetPeriodicidadByIdAsync
+        var periodicidad = await _catalogoRepository.GetPeriodicidadByIdAsync
             (context.IdPeriodicidad);
 
         if (plazo == null)
@@ -67,7 +72,7 @@ public abstract class CalculadoraStrategyBase : ICalculadoraStrategy
         if (context.EsReestructura)
         {
             var contratos = context.ContratosReestructura.Split('_').ToList();
-            context.ValorTasa = await _unitOfWork.Contratos.GetTasaByContratos(contratos);
+            context.ValorTasa = await _contratoRepository.GetTasaByContratos(contratos);
         }
 
         
@@ -76,7 +81,7 @@ public abstract class CalculadoraStrategyBase : ICalculadoraStrategy
         context.InteresAnualIVA = _calculoHelper.CalcularTasaConIVA(context.ValorTasa); ;
         context.PorcentajeSeguro = comision?.Porcentaje ?? 0;
 
-        context.PorcentajePencion = _unitOfWork.Planes.GetPorcentajePension(
+        context.PorcentajePencion = _planRepository.GetPorcentajePension(
             context.IdPlan,
             context.IdPension,
             context.TienePensionHijos);

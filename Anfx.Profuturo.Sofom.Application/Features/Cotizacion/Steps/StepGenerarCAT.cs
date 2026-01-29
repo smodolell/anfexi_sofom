@@ -1,6 +1,6 @@
 ﻿using Anfx.Profuturo.Sofom.Application.Common.Saga;
 
-namespace Anfx.Profuturo.Sofom.Application.Features.Cotizacion.Sagas;
+namespace Anfx.Profuturo.Sofom.Application.Features.Cotizacion.Steps;
 
 class StepGenerarCAT : ISagaStep<ConfirmarCotizacionContext>
 {

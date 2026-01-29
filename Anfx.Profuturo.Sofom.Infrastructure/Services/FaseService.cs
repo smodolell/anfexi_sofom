@@ -1,5 +1,5 @@
-﻿using Anfx.Profuturo.Sofom.Application.Features.Documentos.DTOs;
-using Anfx.Profuturo.Sofom.Application.Interfaces;
+﻿using Anfx.Profuturo.Sofom.Application.Common.Interfaces.Services;
+using Anfx.Profuturo.Sofom.Application.Features.Documentos.DTOs;
 using Anfx.Profuturo.Sofom.Domain.Entities;
 using Anfx.Profuturo.Sofom.Infrastructure.Persitence;
 

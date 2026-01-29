@@ -1,7 +1,7 @@
 ﻿using Anfx.Profuturo.Sofom.Application.Common.Saga;
 using Anfx.Profuturo.Sofom.Application.Features.Contratos.Services;
 
-namespace Anfx.Profuturo.Sofom.Application.Features.Cotizacion.Sagas;
+namespace Anfx.Profuturo.Sofom.Application.Features.Cotizacion.Steps;
 
 public class StepReestructurarIMSSUpdateSolicitd(IReestructuracionService reestructuraService) : ISagaStep<ConfirmarCotizacionContext>
 {

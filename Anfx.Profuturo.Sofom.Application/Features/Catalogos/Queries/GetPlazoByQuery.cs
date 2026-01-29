@@ -1,5 +1,5 @@
-﻿using Anfx.Profuturo.Sofom.Application.Features.Cotizacion.DTOs;
-using Anfx.Profuturo.Sofom.Application.Interfaces;
+﻿using Anfx.Profuturo.Sofom.Application.Common.Interfaces.Persistence;
+using Anfx.Profuturo.Sofom.Application.Features.Cotizacion.DTOs;
 using Anfx.Profuturo.Sofom.Domain.Entities;
 using AutoMapper;
 using MediatR;

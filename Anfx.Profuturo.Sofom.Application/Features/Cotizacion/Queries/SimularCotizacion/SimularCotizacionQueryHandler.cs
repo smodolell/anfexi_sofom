@@ -1,44 +1,53 @@
+using Anfx.Profuturo.Sofom.Application.Common.Interfaces.Persistence;
 using Anfx.Profuturo.Sofom.Application.Common.Models;
-using Anfx.Profuturo.Sofom.Application.Common.Services;
 using Anfx.Profuturo.Sofom.Application.Features.Cotizacion.DTOs;
 using Anfx.Profuturo.Sofom.Application.Features.Cotizacion.Strategies.Coordinators;
-using Anfx.Profuturo.Sofom.Application.Interfaces;
 using Anfx.Profuturo.Sofom.Domain.Entities;
+using Ardalis.Result.FluentValidation;
+using FluentValidation;
 using System;
 
 namespace Anfx.Profuturo.Sofom.Application.Features.Cotizacion.Queries.SimularCotizacion;
 
-public class SimularCotizacionQueryHandler : IRequestHandler<SimularCotizacionQuery, CotizacionDto>
+public class SimularCotizacionQueryHandler(
+    IUnitOfWork unitOfWork,
+    IPlanRepository planRepository,
+    CotizacionCoordinator _coordinator,
+    IValidator<SimularCotizacionQuery> validator,
+    IServicioBase _servicioBase
+) : IRequestHandler<SimularCotizacionQuery, Result<CotizacionDto>>
 {
-    private readonly IUnitOfWork _unitOfWork;
-    private readonly CotizacionCoordinator _coordinator;
-    private readonly IServicioBase _servicioBase;
+    private readonly IUnitOfWork _unitOfWork = unitOfWork;
+    private readonly IPlanRepository _planRepository = planRepository;
+    private readonly CotizacionCoordinator coordinator = _coordinator;
+    private readonly IValidator<SimularCotizacionQuery> _validator = validator;
+    private readonly IServicioBase servicioBase = _servicioBase;
 
-    public SimularCotizacionQueryHandler(IUnitOfWork unitOfWork, CotizacionCoordinator coordinator, IServicioBase servicioBase)
+    public async Task<Result<CotizacionDto>> Handle(SimularCotizacionQuery request, CancellationToken cancellationToken)
     {
-        _unitOfWork = unitOfWork;
-        this._coordinator = coordinator;
-        _servicioBase = servicioBase;
-    }
 
-    public async Task<CotizacionDto> Handle(SimularCotizacionQuery request, CancellationToken cancellationToken)
-    {
+        if (request.IdPlan == 0)
+        {
+            request.IdPlan = await _planRepository.GetIdPlanPensionesDefault();
+        }
+
+        var validateResult = await _validator.ValidateAsync(request);
+        if (!validateResult.IsValid)
+        {
+            return Result.Invalid(validateResult.AsErrors());
+        }
+
+        
+
+
+
         var model = new CotizacionDto();
 
         try
         {
-            //model.Errores = await _cotizacionCalculator.VerificarCotizador(model);
-            //if (model.Errores.Count > 0)
-            //{
-            //    return model;
-            //}
+           
 
-
-            var plan = await _unitOfWork.Planes.GetByIdAsync(request.IdPlan, cancellationToken);
-            plan ??= await _unitOfWork.Planes.GetPlanDefault();
-
-
-            var planPazos = await _unitOfWork.Planes.GetPlanPlazosByPlanIdAsync(request.IdPlan, cancellationToken);
+            var planPazos = await _planRepository.GetPlanPlazosByPlanIdAsync(request.IdPlan, cancellationToken);
 
             model.Opciones = new List<CotizadorOpcionDto>();
 
@@ -46,20 +55,20 @@ public class SimularCotizacionQueryHandler : IRequestHandler<SimularCotizacionQu
             {
 
                 var opcion = await CalcularOpcionParaPlazo(request, planPlazo);
+                if(opcion == null) continue;
                 model.Opciones.Add(opcion);
             }
 
         }
         catch (Exception e)
         {
-            var error = "Buscar: " + e.Message;
-            model.Errores = _servicioBase.ConsultaErrores(CatalogoError.ERROR_TIEMPOEJECUCION);
+            return Result.CriticalError(e.Message);
         }
 
         return model;
     }
 
-    private async Task<CotizadorOpcionDto?> CalcularOpcionParaPlazo(SimularCotizacionQuery query,COT_PlanPlazo planPlazo)
+    private async Task<CotizadorOpcionDto?> CalcularOpcionParaPlazo(SimularCotizacionQuery query, COT_PlanPlazo planPlazo)
     {
 
 
@@ -77,6 +86,6 @@ public class SimularCotizacionQueryHandler : IRequestHandler<SimularCotizacionQu
 
         return await _coordinator.CalcularOpcion(context);
 
-        
+
     }
 }

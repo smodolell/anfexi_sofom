@@ -1,7 +1,7 @@
 ﻿using Anfx.Profuturo.Sofom.Application.Common.Constants;
+using Anfx.Profuturo.Sofom.Application.Common.Interfaces.Persistence;
 using Anfx.Profuturo.Sofom.Application.Features.Cotizacion.DTOs;
 using Anfx.Profuturo.Sofom.Application.Features.Cotizacion.Helpers;
-using Anfx.Profuturo.Sofom.Application.Interfaces;
 
 namespace Anfx.Profuturo.Sofom.Application.Features.Cotizacion.Strategies.Calculadora;
 
@@ -10,7 +10,13 @@ public class CalculadoraCapacidadDescuento : CalculadoraStrategyBase
 {
     private readonly ILogger<CalculadoraCapacidadDescuento> _logger;
 
-    public CalculadoraCapacidadDescuento(IUnitOfWork unitOfWork, ICalculoHelper calculoHelper, ILogger<CalculadoraCapacidadDescuento> logger) : base(unitOfWork,calculoHelper)
+    public CalculadoraCapacidadDescuento(
+        IPlanRepository planRepository,
+        IContratoRepository contratoRepository,
+        ICatalogoRepository catalogoRepository,
+        ICalculoHelper calculoHelper,
+        ILogger<CalculadoraCapacidadDescuento> logger
+    ) : base(planRepository, contratoRepository, catalogoRepository, calculoHelper)
     {
         _logger = logger;
     }

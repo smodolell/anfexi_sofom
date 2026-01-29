@@ -1,4 +1,4 @@
-﻿using Anfx.Profuturo.Sofom.Application.Interfaces;
+﻿using Anfx.Profuturo.Sofom.Application.Common.Interfaces.Repositories;
 using Anfx.Profuturo.Sofom.Infrastructure.Persitence;
 using Microsoft.EntityFrameworkCore;
 using Org.BouncyCastle.Asn1;
@@ -26,7 +26,7 @@ public class CotizadorRepository(ApplicationDbContext dbContext) : ICotizadorRep
         return cotizador;
     }
 
-    public async Task<COT_Cotizador?> GetByIdFolioAsync(string folio)
+    public async Task<COT_Cotizador?> GetByFolioAsync(string folio)
     {
         var cotizador = await _dbContext.COT_Cotizador
             .Include(c => c.OT_Solicitud)

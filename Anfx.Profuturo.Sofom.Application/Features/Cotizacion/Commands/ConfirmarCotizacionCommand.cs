@@ -1,16 +1,18 @@
-﻿using Anfx.Profuturo.Sofom.Application.Common.Saga;
+﻿using Anfx.Profuturo.Sofom.Application.Common.Interfaces.Repositories;
+using Anfx.Profuturo.Sofom.Application.Common.Interfaces.Services;
+using Anfx.Profuturo.Sofom.Application.Common.Saga;
 using Anfx.Profuturo.Sofom.Application.Features.Contratos.Services;
 using Anfx.Profuturo.Sofom.Application.Features.Cotizacion.DTOs;
-using Anfx.Profuturo.Sofom.Application.Features.Cotizacion.Sagas;
 using Anfx.Profuturo.Sofom.Application.Features.Cotizacion.Services;
-using Anfx.Profuturo.Sofom.Application.Features.Solicitudes.Services;
-using Anfx.Profuturo.Sofom.Application.Interfaces;
+using Anfx.Profuturo.Sofom.Application.Features.Cotizacion.Steps;
 using Ardalis.Result.FluentValidation;
 using FluentValidation;
 
 namespace Anfx.Profuturo.Sofom.Application.Features.Cotizacion.Commands;
 
 public record ConfirmarCotizacionCommand(CotizadorOpcionDto model) : IRequest<Result<ConfirmarCotizacionDto>>;
+
+
 
 
 internal class ConfirmarCotizacionCommandHandler(
@@ -45,13 +47,12 @@ internal class ConfirmarCotizacionCommandHandler(
         {
             if (model.EsReestructura == 1)
             {
-                await ProcesarReestructuracionAsync(model);
+              return  await ProcesarReestructuracionAsync(model);
             }
             else
             {
                 return await ProcesarCotizacionNormalAsync(model);
             }
-            return Result.Success(new ConfirmarCotizacionDto());
 
         }
         catch (Exception ex)

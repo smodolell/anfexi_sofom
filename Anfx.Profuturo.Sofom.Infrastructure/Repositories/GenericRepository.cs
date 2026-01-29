@@ -1,4 +1,4 @@
-﻿using Anfx.Profuturo.Sofom.Application.Interfaces;
+﻿using Anfx.Profuturo.Sofom.Application.Common.Interfaces.Persistence;
 using Anfx.Profuturo.Sofom.Domain.Common;
 using Anfx.Profuturo.Sofom.Infrastructure.Persitence;
 using Microsoft.EntityFrameworkCore;

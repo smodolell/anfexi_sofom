@@ -1,5 +1,6 @@
-﻿using Anfx.Profuturo.Sofom.Application.Common.Services;
-using Anfx.Profuturo.Sofom.Application.Interfaces;
+﻿using Anfx.Profuturo.Sofom.Application.Common.Interfaces.Persistence;
+using Anfx.Profuturo.Sofom.Application.Common.Interfaces.Repositories;
+using Anfx.Profuturo.Sofom.Application.Common.Interfaces.Services;
 using Anfx.Profuturo.Sofom.Domain.Common;
 using Anfx.Profuturo.Sofom.Domain.Entities;
 using Anfx.Profuturo.Sofom.Infrastructure.Persitence;
@@ -20,7 +21,7 @@ public class UnitOfWork(ApplicationDbContext context,IConsecutivoService consecu
 
     public IFaseRepository Fases => throw new NotImplementedException();
 
-    public ICatalogoRepository Catalogos => new CatalogoRepository(_dbContext);
+    public ICatalogoRepository Catalogos => throw new NotImplementedException();
 
     public IPlanRepository Planes => new PlanRepository(_dbContext);
 

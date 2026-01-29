@@ -1,7 +1,7 @@
-﻿using Anfx.Profuturo.Sofom.Application.Common.Services;
+﻿using Anfx.Profuturo.Sofom.Application.Common.Interfaces.Persistence;
+using Anfx.Profuturo.Sofom.Application.Common.Interfaces.Repositories;
+using Anfx.Profuturo.Sofom.Application.Common.Interfaces.Services;
 using Anfx.Profuturo.Sofom.Application.Features.Documentos.Services;
-using Anfx.Profuturo.Sofom.Application.Features.Solicitudes.Services;
-using Anfx.Profuturo.Sofom.Application.Interfaces;
 using Anfx.Profuturo.Sofom.Infrastructure.Persitence;
 using Anfx.Profuturo.Sofom.Infrastructure.Repositories;
 using Anfx.Profuturo.Sofom.Infrastructure.Services;
@@ -70,6 +70,8 @@ public static class PersitenceServiceRegistration
         services.AddScoped<ICatalogoRepository, CatalogoRepository>();
         services.AddScoped<ITablaAmortizacionRepository, TablaAmortizacionRepository>();
         services.AddScoped<IPlanRepository, PlanRepository>();
+        services.AddScoped<IDatosSolicitudRepository, DatosSolicitudRepository>();
+        services.AddScoped<IUsuarioRepository, UsuarioRepository>();
         
         
         services.AddScoped<IConsecutivoService, ConsecutivoService>();

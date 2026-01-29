@@ -1,8 +1,8 @@
 ﻿using Anfx.Profuturo.Sofom.Application.Common.Constants;
-using Anfx.Profuturo.Sofom.Application.Common.Services;
+using Anfx.Profuturo.Sofom.Application.Common.Interfaces.Persistence;
+using Anfx.Profuturo.Sofom.Application.Common.Interfaces.Repositories;
 using Anfx.Profuturo.Sofom.Application.Common.Utils;
 using Anfx.Profuturo.Sofom.Application.Features.Cotizacion.DTOs;
-using Anfx.Profuturo.Sofom.Application.Interfaces;
 using Anfx.Profuturo.Sofom.Domain.Entities;
 
 namespace Anfx.Profuturo.Sofom.Application.Features.Cotizacion.Services;

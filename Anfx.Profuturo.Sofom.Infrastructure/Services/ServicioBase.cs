@@ -1,5 +1,5 @@
-﻿using Anfx.Profuturo.Sofom.Application.Common.Models;
-using Anfx.Profuturo.Sofom.Application.Common.Services;
+﻿using Anfx.Profuturo.Sofom.Application.Common.Interfaces.Services;
+using Anfx.Profuturo.Sofom.Application.Common.Models;
 using Anfx.Profuturo.Sofom.Infrastructure.Persitence;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;

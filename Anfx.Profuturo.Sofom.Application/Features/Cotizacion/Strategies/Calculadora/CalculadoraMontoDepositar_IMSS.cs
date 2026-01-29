@@ -1,14 +1,14 @@
 ﻿using Anfx.Profuturo.Sofom.Application.Common.Constants;
+using Anfx.Profuturo.Sofom.Application.Common.Interfaces.Persistence;
 using Anfx.Profuturo.Sofom.Application.Features.Cotizacion.DTOs;
 using Anfx.Profuturo.Sofom.Application.Features.Cotizacion.Helpers;
-using Anfx.Profuturo.Sofom.Application.Interfaces;
 
 namespace Anfx.Profuturo.Sofom.Application.Features.Cotizacion.Strategies.Calculadora;
 
 // 4. MontoDepositar
 public class CalculadoraMontoDepositar_IMSS : CalculadoraStrategyBase
 {
-    public CalculadoraMontoDepositar_IMSS(IUnitOfWork unitOfWork,ICalculoHelper calculoHelper) : base(unitOfWork, calculoHelper)
+    public CalculadoraMontoDepositar_IMSS(IPlanRepository planRepository, IContratoRepository contratoRepository, ICatalogoRepository catalogoRepository, ICalculoHelper calculoHelper) : base(planRepository, contratoRepository, catalogoRepository, calculoHelper)
     {
     }
 

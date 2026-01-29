@@ -6,5 +6,10 @@ public interface IReestructuracionService
 {
     Task<Result<ReestructuracionResult>> IniciarReestructuracion(string contratos, int idAsesor);
     Task<Result> ReestructurarIMSSUpdateSolicitd(int solicitudId, int idCotizador, CotizadorOpcionDto opcion);
+
+
+
+
+
 }
 public record ReestructuracionResult(int IdSolicitud, int IdCotizador, string Folio);

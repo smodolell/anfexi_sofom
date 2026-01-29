@@ -1,4 +1,4 @@
-﻿using Anfx.Profuturo.Sofom.Application.Interfaces;
+﻿using Anfx.Profuturo.Sofom.Application.Common.Interfaces.Persistence;
 
 namespace Anfx.Profuturo.Sofom.Application.Features.Expedientes.Commands;
 
@@ -19,7 +19,7 @@ internal class GuardarExpedienteCommandHandler(IUnitOfWork unitOfWork) : IReques
         try
         {
             var cotizador = await _unitOfWork.Cotizadores
-                .GetByIdFolioAsync(request.Folio);
+                .GetByFolioAsync(request.Folio);
 
             if (cotizador == null)
             {

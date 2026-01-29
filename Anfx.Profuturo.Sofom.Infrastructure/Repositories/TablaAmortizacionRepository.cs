@@ -1,6 +1,6 @@
-﻿using Anfx.Profuturo.Sofom.Application.Common.Services;
+﻿using Anfx.Profuturo.Sofom.Application.Common.Interfaces.Repositories;
+using Anfx.Profuturo.Sofom.Application.Common.Interfaces.Services;
 using Anfx.Profuturo.Sofom.Application.Features.Cotizacion.DTOs;
-using Anfx.Profuturo.Sofom.Application.Interfaces;
 using Anfx.Profuturo.Sofom.Infrastructure.Persitence;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;

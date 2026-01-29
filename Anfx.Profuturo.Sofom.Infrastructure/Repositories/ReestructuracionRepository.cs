@@ -1,4 +1,4 @@
-﻿using Anfx.Profuturo.Sofom.Application.Interfaces;
+﻿using Anfx.Profuturo.Sofom.Application.Common.Interfaces.Repositories;
 using Anfx.Profuturo.Sofom.Domain.Entities;
 using Anfx.Profuturo.Sofom.Infrastructure.Persitence;
 using Microsoft.EntityFrameworkCore;
@@ -22,10 +22,10 @@ namespace Anfx.Profuturo.Sofom.Infrastructure.Repositories
             return saldo;
         }
 
-        public Task<RC_Reestructuracion?> GetByIdAsync(int idSolicitud)
+        public Task<RC_Reestructuracion?> GetByIdAsync(int idReestructura)
         {
             return _dbContext.RC_Reestructuracion
-                .SingleOrDefaultAsync(r => r.IdReestructuracion == idSolicitud);
+                .SingleOrDefaultAsync(r => r.IdReestructuracion == idReestructura);
         }
 
 
@@ -96,9 +96,29 @@ namespace Anfx.Profuturo.Sofom.Infrastructure.Repositories
         public async Task<RC_Reestructuracion?> GetLastByIdSolicitudAsync(int idSolicitud)
         {
             return await _dbContext.RC_Reestructuracion
-               .Where(r => r.IdSolicitudNew == idSolicitud)
-               .OrderByDescending(r => r.IdReestructuracion)
-               .FirstOrDefaultAsync();
+                .Include(i => i.RC_ProcesoHistorial)
+                .Where(r => r.IdSolicitudNew == idSolicitud)
+                .OrderByDescending(r => r.IdReestructuracion)
+                .FirstOrDefaultAsync();
+        }
+
+        public async Task<RC_Reestructuracion?> GetByIdSolicitudAsync(int idSolicitud)
+        {
+            return await _dbContext.RC_Reestructuracion
+                .Include(i => i.RC_ProcesoHistorial)
+                .Where(r => r.IdSolicitudNew == idSolicitud)
+                .OrderByDescending(r => r.IdReestructuracion)
+                .FirstOrDefaultAsync();
+        }
+
+        public Task<RC_Proceso?> GetProcesoByClaveFase(string claveFase)
+        {
+            throw new NotImplementedException();
+        }
+
+        public Task<RC_ProcesoHistorial?> GetProcesoHistoricoByProceso(int idReestruturacion, int idProceso)
+        {
+            throw new NotImplementedException();
         }
     }
 }

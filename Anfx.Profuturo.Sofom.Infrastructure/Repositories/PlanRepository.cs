@@ -1,9 +1,7 @@
-﻿using Anfx.Profuturo.Sofom.Application.Interfaces;
-using Anfx.Profuturo.Sofom.Domain.Entities;
+﻿using Anfx.Profuturo.Sofom.Application.Common.Interfaces.Repositories;
 using Anfx.Profuturo.Sofom.Infrastructure.Persitence;
 using Microsoft.EntityFrameworkCore;
-using System.Diagnostics.Contracts;
-using System.Numerics;
+using SkiaSharp;
 
 namespace Anfx.Profuturo.Sofom.Infrastructure.Repositories;
 
@@ -11,11 +9,30 @@ public class PlanRepository(ApplicationDbContext dbContext) : IPlanRepository
 {
     private readonly ApplicationDbContext _dbContext = dbContext;
 
+    public async Task<bool> ExistsAsync(int idPlan, CancellationToken cancellationToken = default)
+    {
+        return await _dbContext.COT_Plan.AnyAsync(a => a.IdPlan == idPlan);
+
+    }
+
     public async Task<COT_Plan?> GetByIdAsync(int idPlan, CancellationToken cancellationToken = default)
     {
         return await _dbContext.COT_Plan
             .Include(i => i.COT_PlanPlazo)
             .SingleOrDefaultAsync(r => r.IdPlan == idPlan, cancellationToken);
+    }
+
+    public async Task<int> GetIdPlanPensionesDefault()
+    {
+        var id = await _dbContext.Database.SqlQueryRaw<int>(
+                $"SELECT TOP(1) cp.IdPlan AS Value FROM COT_Plan AS cp " +
+                $"INNER JOIN COT_AgenciaPlan AS cap2 ON cap2.IdPlan = cp.IdPlan " +
+                $"INNER JOIN COT_Agencia AS ca ON ca.IdAgencia = cap2.IdAgencia " +
+                $"WHERE cp.Activo = 1 AND ca.Nombre = 'PENSIONES' AND cp.IdTipoCredito = 8" +
+                $"ORDER BY cap2.IdPlan DESC"
+            ).FirstOrDefaultAsync();
+
+        return id;
     }
 
     public async Task<COT_Plan?> GetPlanByIdWithDetailAsync(int idPlan, CancellationToken cancellationToken = default)
@@ -63,6 +80,20 @@ public class PlanRepository(ApplicationDbContext dbContext) : IPlanRepository
         };
 
     }
+
+    public async Task<bool> IsPlanVigenteAsync(int idPlan, DateTime fechaReferencia)
+    {
+        var plan = await _dbContext.COT_Plan
+            .AsNoTracking()
+            .FirstOrDefaultAsync(p => p.IdPlan == idPlan);
+
+        if (plan == null || !plan.FechaVigenciaIni.HasValue || !plan.FechaVigenciaFin.HasValue)
+            return false;
+
+        return fechaReferencia >= plan.FechaVigenciaIni.Value.Date && fechaReferencia <= plan.FechaVigenciaFin.Value.Date;
+    }
+
+
 
     public async Task<decimal> ObtenerMaximoPorcentajeComisionAsync(int idPlan)
     {

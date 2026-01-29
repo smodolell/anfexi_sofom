@@ -1,14 +1,14 @@
 ﻿using Anfx.Profuturo.Sofom.Application.Common.Constants;
+using Anfx.Profuturo.Sofom.Application.Common.Interfaces.Persistence;
 using Anfx.Profuturo.Sofom.Application.Features.Cotizacion.DTOs;
 using Anfx.Profuturo.Sofom.Application.Features.Cotizacion.Helpers;
-using Anfx.Profuturo.Sofom.Application.Interfaces;
 
 namespace Anfx.Profuturo.Sofom.Application.Features.Cotizacion.Strategies.Calculadora;
 
 // 3. MontoPrestamo
 public class CalculadoraMontoPrestamo : CalculadoraStrategyBase
 {
-    public CalculadoraMontoPrestamo(IUnitOfWork unitOfWork,ICalculoHelper calculoHelper) : base(unitOfWork,calculoHelper)
+    public CalculadoraMontoPrestamo(IPlanRepository planRepository, IContratoRepository contratoRepository, ICatalogoRepository catalogoRepository, ICalculoHelper calculoHelper) : base(planRepository, contratoRepository, catalogoRepository, calculoHelper)
     {
     }
 
